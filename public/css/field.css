@@ -1,0 +1,33 @@
+[hidden]{display:none!important}
+#field-app .helper-options,#scenario-fields,#field-examples,.photo-label,.field-share,#harvest-amount{margin-bottom:14px}
+#field-app #field-question,.photo-label input{margin-bottom:12px}
+#field-app small,.journal-entry small{color:var(--muted);font-size:11px}
+.field-photo{display:block;width:auto;max-width:100%;max-height:190px;object-fit:contain;border-radius:7px;margin:8px 0 12px}
+.field-result{background:var(--soft2);padding:14px;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.field-result h3{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.field-result p{margin-bottom:10px}.field-share{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.sync-controls,.sync-controls label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.sync-controls{justify-content:space-between}
+.sync-controls input[type=checkbox]{accent-color:var(--forest)}
+.sync-count{font-weight:650;color:var(--forest);margin:8px 0}
+.journal-entry{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+.journal-entry summary{cursor:pointer}.journal-entry summary span{color:var(--forest);font-size:11px;margin-left:5px}
+.journal-entry p,.journal-entry small{display:block;margin:6px 0}
+#journal{margin-top:12px}.photo-label input{font-size:12px;max-width:100%}
+@media(max-width:740px){.mast nav a{font-size:11px;gap:4px}}
+@media(max-width:440px){.mast nav a{flex-direction:column;gap:2px}}
+.receipt{display:block;overflow-wrap:anywhere;font-size:11px;color:var(--muted);margin:4px 0 8px}
+.yield-plan{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.yield-plan output{font-size:13px}
+
+.staff-login { max-width: 28rem; }
+.staff-login label { display: grid; gap: .35rem; margin: 1rem 0; }
+.consent-line { display: flex; align-items: baseline; gap: .5rem; }
+.consent-line input { width: auto; }
+
+.risk-grid { overflow-x: auto; }
+.risk-grid table { width: 100%; border-spacing: .2rem; text-align: left; }
+.risk-grid caption { text-align: left; margin: .5rem 0; }
+.risk-grid td, .risk-grid th { padding: .45rem; }
+.signal-count { text-align: center; font-variant-numeric: tabular-nums; }
+.signal-none { background: #f2f3ed; }
+.signal-some { background: #dbead8; }
+.signal-high { color: white; background: #35684c; }

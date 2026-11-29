@@ -1,0 +1,19 @@
+{
+  "include": [
+    "app.py",
+    "gramsetu",
+    "tests"
+  ],
+  "exclude": [
+    "**/__pycache__",
+    ".data",
+    "public"
+  ],
+  "extraPaths": [
+    "."
+  ],
+  "pythonVersion": "3.12",
+  "pythonPlatform": "Linux",
+  "typeCheckingMode": "basic"
+}
+

@@ -1,0 +1,22 @@
+services:
+  gramsetu:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    volumes:
+      - cases:/app/.data
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      DISTRICT_OFFICER_KEY: "${DISTRICT_OFFICER_KEY:-}"
+      DISTRICT_KVK_KEY: "${DISTRICT_KVK_KEY:-}"
+      WISPR_API_KEY: "${WISPR_API_KEY:-}"
+      BHASHINI_INFERENCE_API_KEY: "${BHASHINI_INFERENCE_API_KEY:-}"
+      BHASHINI_USER_ID: "${BHASHINI_USER_ID:-}"
+      BHASHINI_API_KEY: "${BHASHINI_API_KEY:-}"
+      BHASHINI_PIPELINE_ID: "${BHASHINI_PIPELINE_ID:-}"
+      TWILIO_AUTH_TOKEN: "${TWILIO_AUTH_TOKEN:-}"
+      PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-}"
+    restart: unless-stopped
+volumes:
+  cases:

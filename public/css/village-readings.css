@@ -1,0 +1,30 @@
+.village-readings {min-width:0}
+.village-readings .card-heading {flex-wrap:wrap}
+.vr-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vr-controls label,.vr-trend label {font-size:13px;font-weight:600;color:var(--muted)}
+.vr-controls select,.vr-trend select {display:block;padding:8px 10px;background:var(--white);color:var(--ink);max-width:100%}
+.vr-controls select {width:100%;margin-top:4px}
+.vr-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px 8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.vr-metrics span {display:block;font-size:12px;color:var(--muted)}
+.vr-metrics strong {display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.45;color:var(--forest)}
+.vr-metrics small {font-weight:500;font-size:12px}
+.vr-trend {margin:14px 0 6px}
+.vr-trend label {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vr-trend select {padding:5px 8px}
+.vr-chart {display:block;width:100%;max-height:140px;margin-top:10px}
+.vr-chart text {font:10px var(--body);fill:var(--muted)}
+.vr-gridline {fill:none;stroke:var(--line);stroke-width:1}
+.vr-fill {fill:var(--soft);opacity:.7}
+.vr-line {fill:none;stroke:var(--leaf);stroke-width:2.5;stroke-linejoin:round}
+.vr-chart circle {fill:var(--forest)}
+.vr-table {font-size:12px;color:var(--muted)}
+.vr-table summary {cursor:pointer;width:fit-content;color:var(--forest);font-weight:600}
+.vr-table>div {overflow:auto}
+.vr-table table {border-collapse:collapse;width:100%;margin-top:8px;font-size:12px;text-align:left}
+.vr-table th,.vr-table td {padding:5px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.vr-review {margin-top:16px;border-left:3px solid var(--sage);padding:3px 0 3px 12px}
+.vr-signal-label {display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);line-height:1.4}
+.vr-review h3 {margin:4px 0;color:var(--forest)}
+.vr-detail {font-size:13px;color:var(--muted)}
+.vr-draft {margin-top:12px}
+@media(max-width:440px){.vr-controls{gap:8px}.vr-controls select{padding:7px 4px}.vr-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
