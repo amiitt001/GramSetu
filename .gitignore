@@ -1,6 +1,46 @@
-.data/
+# Secrets and local environment overrides
 .env
+.env.*
+!.env.example
+
+# Local persistent store, encryption keys, and databases
+.data/
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.key
+*.tmp
+
+# Python bytecode, virtualenvs, and packaging
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Test, lint, and type-check caches
 .pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Logs, OS files, and temporary artifacts
+*.log
+logs/
+tmp/
+.DS_Store
+Thumbs.db
+
+# Node leftovers (if any)
 node_modules/
+
+# Ralph Loop internal state (keep PRD.md and progress.txt tracked)
+.ralph/
+ralph-*.log
