@@ -13,10 +13,16 @@ MSG_ID_RE = re.compile(r"^[\w-]{1,100}$")
 SUPPORTED_LOSS_LANGS = ("hi", "pa", "or", "bn", "mr")
 
 
+def _session_text(value: Any, limit: int, default: str = "") -> str:
+    return value[:limit] if isinstance(value, str) else default
+
+
 def _clean_loss_session(raw: Any, language: str) -> dict[str, Any]:
     if not isinstance(raw, dict):
         return create_loss_session(language)
-    lang = raw.get("lang") if raw.get("lang") in SUPPORTED_LOSS_LANGS else language
+    lang = raw.get("lang")
+    if not isinstance(lang, str) or lang not in SUPPORTED_LOSS_LANGS:
+        lang = language
     fields: dict[str, Any] = {}
     raw_fields = raw.get("fields")
     if isinstance(raw_fields, dict):
@@ -35,14 +41,14 @@ def _clean_loss_session(raw: Any, language: str) -> dict[str, Any]:
     return {
         **create_loss_session(lang),
         "stage": raw.get("stage") if raw.get("stage") in ("collecting", "confirm", "consent", "consent_declined", "done", "cancelled") else "collecting",
-        "askingField": raw.get("askingField")[:32] if isinstance(raw.get("askingField"), str) else "opening",
+        "askingField": _session_text(raw.get("askingField"), 32, "opening"),
         "fields": fields,
         "retries": retries_int,
-        "summary": raw.get("summary")[:1200] if isinstance(raw.get("summary"), str) else "",
+        "summary": _session_text(raw.get("summary"), 1200),
         "readyToSubmit": raw.get("readyToSubmit") is True,
         "shareConsent": raw.get("shareConsent") is True,
-        "consentAt": raw.get("consentAt")[:64] if isinstance(raw.get("consentAt"), str) else "",
-        "consentPurpose": raw.get("consentPurpose")[:120] if isinstance(raw.get("consentPurpose"), str) else "",
+        "consentAt": _session_text(raw.get("consentAt"), 64),
+        "consentPurpose": _session_text(raw.get("consentPurpose"), 120),
     }
 
 
@@ -54,7 +60,9 @@ def loss_turn(data: dict[str, Any]) -> dict[str, Any]:
     text = "" if data.get("text") is None else str(data.get("text"))
     if len(text) > 1200:
         raise invalid("Spoken text is too long.")
-    photo = data.get("photo") if isinstance(data.get("photo"), str) else ""
+    photo = data.get("photo")
+    if not isinstance(photo, str):
+        photo = ""
     if photo and not re.match(r"^data:image/jpeg;base64,/9j/[A-Za-z0-9+/]+=*$", photo):
         raise invalid("Attach a JPEG crop photo.")
     base = _clean_loss_session(data.get("session"), language)
@@ -81,7 +89,9 @@ def submit_loss_report(store: Store, data: dict[str, Any]) -> dict[str, Any]:
         raise invalid("Choose Hindi, Punjabi, Odia, Bengali, or Marathi.")
     language = req_lang if req_lang in SUPPORTED_LOSS_LANGS else "hi"
 
-    raw_fields = data.get("fields") if isinstance(data.get("fields"), dict) else {}
+    raw_fields = data.get("fields")
+    if not isinstance(raw_fields, dict):
+        raw_fields = {}
     crop = _slot_display(raw_fields.get("crop"), "value", data.get("crop"))
     cause = _slot_display(raw_fields.get("cause"), language, data.get("cause"))
     village = _slot_display(raw_fields.get("village"), "value", data.get("village"))

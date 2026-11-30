@@ -38,7 +38,9 @@ class AssistantService:
         self._prune()
         payload = data or {}
         saved = self.store.get_profile(farmer_id)
-        req_profile = payload.get("profile") if isinstance(payload.get("profile"), dict) else {}
+        req_profile = payload.get("profile")
+        if not isinstance(req_profile, dict):
+            req_profile = {}
         merged = {**saved, **{k: v for k, v in req_profile.items() if v}}
         session = create_assistant_session(merged)
         self._sessions[farmer_id] = {"session": session, "until": time.time() + self.ttl}
@@ -67,7 +69,9 @@ class AssistantService:
             text = "" if data.get("text") is None else str(data.get("text"))
             if len(text) > 1200:
                 raise invalid("Spoken input is too long.")
-            photo = data.get("photo") if isinstance(data.get("photo"), str) else ""
+            photo = data.get("photo")
+            if not isinstance(photo, str):
+                photo = ""
             if photo and not re.match(r"^data:image/jpeg;base64,/9j/[A-Za-z0-9+/]+=*$", photo):
                 raise invalid("Attach a JPEG crop photo.")
 

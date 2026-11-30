@@ -501,7 +501,10 @@ def advance_assistant_session(
         "history": list(previous.get("history") or []),
         "toolCalls": [],
     }
-    lang = s.get("lang") if s.get("lang") in SUPPORTED_LANGS else "hi"
+    lang = s.get("lang")
+    if not isinstance(lang, str) or lang not in SUPPORTED_LANGS:
+        lang = "hi"
+        s["lang"] = lang
     copy = COPY[lang]
 
     if s.get("ended"):

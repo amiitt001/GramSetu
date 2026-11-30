@@ -10,7 +10,7 @@ import threading
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal, NotRequired, TypedDict
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
@@ -87,6 +87,13 @@ def _is_phone(value: str) -> bool:
     return bool(PHONE_RE.match(value) and 7 <= len(digits) <= 15)
 
 
+class StoreState(TypedDict):
+    cases: list[dict[str, Any]]
+    posts: list[dict[str, Any]]
+    profiles: NotRequired[dict[str, dict[str, Any]]]
+    profile: NotRequired[dict[str, Any]]  # Legacy default profile.
+
+
 class Store:
     def __init__(self, directory: str | Path) -> None:
         self.directory = Path(directory)
@@ -100,13 +107,14 @@ class Store:
         self._key_file = self.directory / "contact.key"
         self._key: bytes | None = None
 
+        state: StoreState
         if self._file.exists():
             state = json.loads(self._file.read_text("utf-8"))
         else:
             state = {"cases": [], "posts": []}
         if not isinstance(state.get("cases"), list) or not isinstance(state.get("posts"), list):
             raise ValueError("Invalid state file.")
-        self._state: dict[str, list[dict[str, Any]]] = state
+        self._state: StoreState = state
 
         if any("phone" in row for row in self._state["cases"]):
             migrated = []
@@ -115,7 +123,7 @@ class Store:
                 raw_phone = copy.pop("phone", "")
                 copy["contact"] = copy.get("contact") or self._seal(raw_phone)
                 migrated.append(copy)
-            self._commit({"cases": migrated, "posts": self._state["posts"]})
+            self._commit({**self._state, "cases": migrated})
 
     def _contact_key(self) -> bytes:
         if self._key is None:
@@ -151,7 +159,7 @@ class Store:
         view["hasPhoto"] = bool(record.get("photo"))
         return view
 
-    def _commit(self, updated: dict[str, list[dict[str, Any]]]) -> None:
+    def _commit(self, updated: StoreState) -> None:
         tmp = self._file.with_suffix(".json.tmp")
         fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         try:
@@ -162,11 +170,9 @@ class Store:
         os.replace(tmp, self._file)
         self._state = updated
 
-    def _replace(self, collection: str, row: dict[str, Any]) -> dict[str, Any]:
-        updated = {
-            **self._state,
-            collection: [row, *[other for other in self._state[collection] if other.get("id") != row["id"]]],
-        }
+    def _replace(self, collection: Literal["cases", "posts"], row: dict[str, Any]) -> dict[str, Any]:
+        updated = self._state.copy()
+        updated[collection] = [row, *[other for other in self._state[collection] if other.get("id") != row["id"]]]
         self._commit(updated)
         return row
 
@@ -179,14 +185,17 @@ class Store:
             profiles = self._state.get("profiles")
             if isinstance(profiles, dict) and isinstance(profiles.get(farmer_id), dict):
                 return dict(profiles[farmer_id])
-            if farmer_id == "default" and isinstance(self._state.get("profile"), dict):
-                return dict(self._state["profile"])
+            legacy_profile = self._state.get("profile")
+            if farmer_id == "default" and isinstance(legacy_profile, dict):
+                return dict(legacy_profile)
             return {}
 
     def put_profile(self, data: dict[str, Any], farmer_id: str = "default") -> dict[str, Any]:
         with self._lock:
             lang = data.get("language") if data.get("language") in ("hi", "pa", "or", "bn", "mr", "") else ""
-            crops_raw = data.get("crops") if isinstance(data.get("crops"), list) else []
+            crops_raw = data.get("crops")
+            if not isinstance(crops_raw, list):
+                crops_raw = []
             profile = {
                 "name": _field(data.get("name"), 80),
                 "language": lang,
@@ -205,7 +214,7 @@ class Store:
         with self._lock:
             profiles = dict(self._state.get("profiles") or {})
             profile_deleted = profiles.pop(farmer_id, None) is not None
-            updated = {**self._state, "profiles": profiles}
+            updated: StoreState = {**self._state, "profiles": profiles}
             if farmer_id == "default" and "profile" in updated:
                 updated.pop("profile", None)
                 profile_deleted = True
@@ -385,7 +394,9 @@ class Store:
             post_id = _identifier(data.get("id"))
             old = next((row for row in self._state["posts"] if row.get("id") == post_id), None)
             if old and old.get("status") == "approved":
-                req_text = data.get("text").strip() if isinstance(data.get("text"), str) else None
+                req_text = data.get("text")
+                if isinstance(req_text, str):
+                    req_text = req_text.strip()
                 if (
                     req_text == old.get("text")
                     and data.get("status") == "approved"
