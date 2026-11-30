@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import base64
 import json
 import logging
@@ -22,8 +23,16 @@ SERVICES = {
     "tts": "ai4bharat/indic-tts-coqui-indo_aryan-gpu--t4",
     "translation": "ai4bharat/indictrans-v2-all-gpu--t4",
 }
+TTS_CANDIDATE_SERVICES: dict[str, tuple[str, ...]] = {
+    "hi": ("ai4bharat/indic-tts-coqui-indo_aryan-gpu--t4", "ai4bharat/indic-tts-hi-gpu--t4", "Bhashini/IITM/TTS"),
+    "mr": ("ai4bharat/indic-tts-coqui-indo_aryan-gpu--t4", "Bhashini/IITM/TTS"),
+    "pa": ("ai4bharat/indic-tts-coqui-indo_aryan-gpu--t4", "Bhashini/IITM/TTS"),
+    "or": ("ai4bharat/indic-tts-coqui-indo_aryan-gpu--t4", "Bhashini/IITM/TTS"),
+    "bn": ("ai4bharat/indic-tts-coqui-indo_aryan-gpu--t4", "Bhashini/IITM/TTS"),
+}
 
 _model_cache: dict[str, dict[str, Any]] = {}
+_resolved_tts_service: dict[str, str] = {}
 
 
 def bhashini_configured() -> bool:
@@ -41,6 +50,103 @@ def wispr_configured() -> bool:
     return bool((os.environ.get("WISPR_API_KEY") or "").strip())
 
 
+def _silent_probe_wav_b64() -> str:
+    # Minimal 0.05s 16kHz mono PCM WAV for lightweight ASR endpoint health probe.
+    samples = 800
+    data_size = samples * 2
+    header = struct.pack(
+        "<4sI4s4sIHHIIHH4sI",
+        b"RIFF",
+        36 + data_size,
+        b"WAVE",
+        b"fmt ",
+        16,
+        1,
+        1,
+        16000,
+        32000,
+        2,
+        16,
+        b"data",
+        data_size,
+    )
+    return base64.b64encode(header + (b"\x00\x00" * samples)).decode("ascii")
+
+
+_PROBE_TEXT: dict[str, str] = {
+    "hi": "नमस्ते",
+    "pa": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ",
+    "or": "ନମସ୍କାର",
+    "bn": "নমস্কার",
+    "mr": "नमस्कार",
+}
+
+
+async def check_bhashini_languages(timeout: float = 5.0) -> dict[str, dict[str, bool]]:
+    """Probe per-language Bhashini ASR and TTS availability with a short timeout."""
+    status: dict[str, dict[str, bool]] = {lang: {"asr": False, "tts": False} for lang in SUPPORTED_SPEECH_LANGS}
+    if not bhashini_configured():
+        return status
+
+    inference_key = (os.environ.get("BHASHINI_INFERENCE_API_KEY") or "").strip()
+    probe_wav = _silent_probe_wav_b64() if inference_key else ""
+
+    async def _probe_one(lang: str, task: str) -> tuple[str, str, bool]:
+        try:
+            if inference_key:
+                candidates = TTS_CANDIDATE_SERVICES.get(lang, (SERVICES["tts"],)) if task == "tts" else (SERVICES[task],)
+                async with httpx.AsyncClient(timeout=timeout, follow_redirects=False) as client:
+                    for service_id in candidates:
+                        config: dict[str, Any] = {"language": {"sourceLanguage": lang}, "serviceId": service_id}
+                        if task == "tts":
+                            config["gender"] = "female"
+                            input_data: dict[str, Any] = {"input": [{"source": _PROBE_TEXT.get(lang, "नमस्ते")}]}
+                        else:
+                            config.update({"audioFormat": "wav", "samplingRate": 16000})
+                            input_data = {"audio": [{"audioContent": probe_wav}]}
+                        payload: dict[str, Any] = {
+                            "pipelineTasks": [{"taskType": task, "config": config}],
+                            "inputData": input_data,
+                        }
+                        res = await client.post(
+                            INFERENCE_URL,
+                            headers={"Content-Type": "application/json", "Authorization": inference_key},
+                            json=payload,
+                        )
+                        if res.status_code < 400:
+                            if task == "tts":
+                                _resolved_tts_service[lang] = service_id
+                            return lang, task, True
+                        logger.warning(
+                            "Bhashini probe non-200 lang=%s task=%s service=%s status=%s",
+                            lang,
+                            task,
+                            service_id,
+                            res.status_code,
+                        )
+                return lang, task, False
+            cfg = await _request_json(
+                CONFIGURATION_URL,
+                {"userID": os.environ["BHASHINI_USER_ID"], "ulcaApiKey": os.environ["BHASHINI_API_KEY"]},
+                {
+                    "pipelineTasks": [{"taskType": task, "config": {"language": {"sourceLanguage": lang}}}],
+                    "pipelineRequestConfig": {"pipelineId": os.environ["BHASHINI_PIPELINE_ID"]},
+                },
+                timeout=timeout,
+            )
+            entry = next((e for e in cfg.get("pipelineResponseConfig", []) if e.get("taskType") == task), None) or {}
+            found = any(m.get("language", {}).get("sourceLanguage") == lang and m.get("serviceId") for m in entry.get("config", []))
+            return lang, task, found
+        except Exception as exc:
+            logger.warning("Bhashini health probe failed lang=%s task=%s err=%s", lang, task, type(exc).__name__)
+            return lang, task, False
+
+    checks = [_probe_one(lang, task) for lang in SUPPORTED_SPEECH_LANGS for task in ("asr", "tts")]
+    for lang, task, ok in await asyncio.gather(*checks):
+        status[lang][task] = ok
+    return status
+
+
 async def _request_json(url: str, headers: dict[str, str], payload: dict[str, Any], timeout: float = 9.0) -> dict[str, Any]:
     async with httpx.AsyncClient(timeout=timeout, follow_redirects=False) as client:
         res = await client.post(url, headers={"Content-Type": "application/json", **headers}, json=payload)
@@ -52,7 +158,9 @@ async def _request_json(url: str, headers: dict[str, str], payload: dict[str, An
 async def _model_for(task: str, language: dict[str, str]) -> dict[str, Any]:
     inference_key = (os.environ.get("BHASHINI_INFERENCE_API_KEY") or "").strip()
     if inference_key:
-        return {"url": INFERENCE_URL, "headers": {"Authorization": inference_key}, "model": {"serviceId": SERVICES[task]}}
+        src = language.get("sourceLanguage", "")
+        svc = _resolved_tts_service.get(src, SERVICES["tts"]) if task == "tts" else SERVICES[task]
+        return {"url": INFERENCE_URL, "headers": {"Authorization": inference_key}, "model": {"serviceId": svc}}
 
     cache_key = json.dumps([task, language], sort_keys=True)
     cached = _model_cache.get(cache_key)

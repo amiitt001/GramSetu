@@ -35,8 +35,12 @@ htmlcov/
 *.log
 logs/
 tmp/
+output/
 .DS_Store
 Thumbs.db
+PRD.md
+progress.txt
+docs/
 
 # Node leftovers (if any)
 node_modules/

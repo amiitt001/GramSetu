@@ -1,6 +1,6 @@
 // Cache only the lightweight app shell & offline advisory data on install;
 // lazy-cache MP3 recordings on playback so 2G installs stay fast and resilient.
-const CACHE = 'gramsetu-field-v7';
+const CACHE = 'gramsetu-field-v9';
 self.addEventListener('install', event => event.waitUntil((async () => {
   const response = await fetch('/api/mobile/offline-assets', {cache:'no-store'});
   if (!response.ok) throw new Error('Offline bundle unavailable');

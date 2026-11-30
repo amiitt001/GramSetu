@@ -8,7 +8,7 @@ import re
 import secrets
 import threading
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +32,24 @@ def invalid(message: str, status: int = 400) -> ApiError:
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def retention_days_from_env() -> int:
+    raw = (os.environ.get("RETENTION_DAYS") or "30").strip()
+    try:
+        return max(1, int(raw))
+    except ValueError:
+        return 30
+
+
+def _parse_iso(ts: Any) -> datetime | None:
+    if not isinstance(ts, str) or not ts.strip():
+        return None
+    try:
+        dt = datetime.fromisoformat(ts.strip().replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
 
 
 def _one_of(value: Any, allowed: list[str], label: str) -> str:
@@ -183,17 +201,51 @@ class Store:
             self._commit({**self._state, "profiles": profiles})
             return dict(profile)
 
-    def delete_profile(self, farmer_id: str = "default") -> bool:
+    def delete_farmer_data(self, farmer_id: str = "default") -> dict[str, Any]:
         with self._lock:
             profiles = dict(self._state.get("profiles") or {})
-            removed = profiles.pop(farmer_id, None) is not None
+            profile_deleted = profiles.pop(farmer_id, None) is not None
             updated = {**self._state, "profiles": profiles}
             if farmer_id == "default" and "profile" in updated:
                 updated.pop("profile", None)
-                removed = True
-            if removed:
+                profile_deleted = True
+
+            old_cases = self._state.get("cases", [])
+            kept_cases = [c for c in old_cases if c.get("farmerId") != farmer_id]
+            deleted_cases = len(old_cases) - len(kept_cases)
+            if deleted_cases:
+                updated["cases"] = kept_cases
+
+            if profile_deleted or deleted_cases:
                 self._commit(updated)
-            return removed
+            return {
+                "deleted": bool(profile_deleted or deleted_cases),
+                "deletedProfile": profile_deleted,
+                "deletedCases": deleted_cases,
+            }
+
+    def delete_profile(self, farmer_id: str = "default") -> bool:
+        return bool(self.delete_farmer_data(farmer_id)["deleted"])
+
+    def prune_expired(self, retention_days: int | None = None, *, now: datetime | None = None) -> dict[str, int]:
+        days = max(1, int(retention_days)) if retention_days is not None else retention_days_from_env()
+        cutoff = (now or datetime.now(timezone.utc)) - timedelta(days=days)
+        with self._lock:
+            old_cases = self._state.get("cases", [])
+            kept_cases: list[dict[str, Any]] = []
+            removed_cases = 0
+            removed_photos = 0
+            for row in old_cases:
+                dt = _parse_iso(row.get("updatedAt") or row.get("createdAt"))
+                if dt is not None and dt < cutoff:
+                    removed_cases += 1
+                    if row.get("photo"):
+                        removed_photos += 1
+                else:
+                    kept_cases.append(row)
+            if removed_cases:
+                self._commit({**self._state, "cases": kept_cases})
+            return {"removedCases": removed_cases, "removedPhotos": removed_photos}
 
     def snapshot(self) -> dict[str, list[dict[str, Any]]]:
         with self._lock:
@@ -289,6 +341,9 @@ class Store:
                     "harvest": harvest,
                     "lossReport": loss_report,
                     "shareConsent": data.get("shareConsent") is True,
+                    "consentAt": _field(data.get("consentAt"), 64) or (old or {}).get("consentAt") or (now if data.get("shareConsent") is True or contact_allowed else ""),
+                    "consentPurpose": _field(data.get("consentPurpose"), 120) or (old or {}).get("consentPurpose") or "",
+                    "farmerId": _field(data.get("farmerId"), 64) or (old or {}).get("farmerId") or "",
                     "question": _field(data.get("question"), 1200),
                     "crop": _field(data.get("crop")),
                     "symptoms": _symptom_list(data.get("symptoms") if data.get("symptoms") is not None else []),
@@ -297,7 +352,6 @@ class Store:
                     "advice": _field(data.get("advice"), 2200),
                     "language": _field(data.get("language"), 32),
                     "smsSummary": sms_summary,
-                    "consentAt": (old or {}).get("consentAt") or (now if data.get("shareConsent") is True or contact_allowed else ""),
                     "createdAt": created_at,
                     "updatedAt": now,
                 },

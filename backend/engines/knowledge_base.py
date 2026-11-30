@@ -183,7 +183,7 @@ MANDI_PRICES: dict[str, dict[str, Any]] = {
             "bn": "দুই হাজার ছয় শত টাকা",
             "mr": "दोन हजार सहाशे रुपये",
         },
-        "market": "खेड मंडी",
+        "market": {"hi": "खेड मंडी", "pa": "ਖੇੜ ਮੰਡੀ", "or": "ଖେଡ଼ ମଣ୍ଡି", "bn": "খেড় মান্ডি", "mr": "खेड मंडी"},
     },
     "Cotton": {
         "words": {
@@ -193,7 +193,7 @@ MANDI_PRICES: dict[str, dict[str, Any]] = {
             "bn": "সাত হাজার দুই শত টাকা",
             "mr": "सात हजार दोनशे रुपये",
         },
-        "market": "बारामती मंडी",
+        "market": {"hi": "बारामती मंडी", "pa": "ਬਾਰਾਮਤੀ ਮੰਡੀ", "or": "ବାରାମତୀ ମଣ୍ଡି", "bn": "বারামতী মান্ডি", "mr": "बारामती मंडी"},
     },
     "Soybean": {
         "words": {
@@ -203,7 +203,7 @@ MANDI_PRICES: dict[str, dict[str, Any]] = {
             "bn": "চার হাজার আট শত টাকা",
             "mr": "चार हजार आठशे रुपये",
         },
-        "market": "पुणे मंडी",
+        "market": {"hi": "पुणे मंडी", "pa": "ਪੁਣੇ ਮੰਡੀ", "or": "ପୁଣେ ମଣ୍ଡି", "bn": "পুণে মান্ডি", "mr": "पुणे मंडी"},
     },
     "Rice": {
         "words": {
@@ -213,7 +213,7 @@ MANDI_PRICES: dict[str, dict[str, Any]] = {
             "bn": "দুই হাজার তিন শত পঞ্চাশ টাকা",
             "mr": "दोन हजार तीनशे पन्नास रुपये",
         },
-        "market": "खेड मंडी",
+        "market": {"hi": "खेड मंडी", "pa": "ਖੇੜ ਮੰਡੀ", "or": "ଖେଡ଼ ମଣ୍ଡି", "bn": "খেড় মান্ডি", "mr": "खेड मंडी"},
     },
     "Onion": {
         "words": {
@@ -223,7 +223,7 @@ MANDI_PRICES: dict[str, dict[str, Any]] = {
             "bn": "এক হাজার নয় শত টাকা",
             "mr": "एक हजार नऊशे रुपये",
         },
-        "market": "लासलगाँव मंडी",
+        "market": {"hi": "लासलगाँव मंडी", "pa": "ਲਾਸਲਗਾਂਵ ਮੰਡੀ", "or": "ଲାସଲଗାଓଁ ମଣ୍ଡି", "bn": "লাসলগাঁও মান্ডি", "mr": "लासलगाव मंडी"},
     },
 }
 
@@ -236,18 +236,43 @@ CROP_LABELS: dict[str, dict[str, str]] = {
     "Onion": {"hi": "प्याज", "pa": "ਪਿਆਜ਼", "or": "ପିଆଜ", "bn": "পেঁয়াজ", "mr": "कांदा"},
 }
 
+PLACE_LABELS: dict[str, dict[str, str]] = {
+    "khed": {"hi": "खेड", "pa": "ਖੇੜ", "or": "ଖେଡ଼", "bn": "খেড়", "mr": "खेड"},
+    "songaon": {"hi": "सोनगाँव", "pa": "ਸੋਨਗਾਂਵ", "or": "ସୋନଗାଁ", "bn": "সোনগাঁও", "mr": "सोनगाव"},
+    "pimpalgaon": {"hi": "पिंपलगाँव", "pa": "ਪਿੰਪਲਗਾਂਵ", "or": "ପିମ୍ପଲଗାଁ", "bn": "পিম্পলগাঁও", "mr": "पिंपळगाव"},
+    "baramati": {"hi": "बारामती", "pa": "ਬਾਰਾਮਤੀ", "or": "ବାରାମତୀ", "bn": "বারামতী", "mr": "बारामती"},
+    "rahuri": {"hi": "राहुरी", "pa": "ਰਾਹੁਰੀ", "or": "ରାହୁରୀ", "bn": "রাহুরী", "mr": "राहुरी"},
+    "ludhiana": {"hi": "लुधियाना", "pa": "ਲੁਧਿਆਣਾ", "or": "ଲୁଧିଆନା", "bn": "লুধিয়ানা", "mr": "लुधियाना"},
+    "cuttack": {"hi": "कटक", "pa": "ਕਟਕ", "or": "କଟକ", "bn": "কটক", "mr": "कटक"},
+    "bardhaman": {"hi": "बर्धमान", "pa": "ਬਰਧਮਾਨ", "or": "ବର୍ଦ୍ଧମାନ", "bn": "বর্ধমান", "mr": "बर्धमान"},
+}
+
+
+def location_display(location: str, lang: str = "hi") -> str:
+    loc = str(location or "").strip()
+    if not loc:
+        return ""
+    entry = PLACE_LABELS.get(loc.lower())
+    if entry:
+        return entry.get(lang, loc)
+    return loc
+
 
 def crop_display(crop: str, lang: str = "hi") -> str:
-    return CROP_LABELS.get(crop, {}).get(lang, crop or "फसल")
+    fallback = {"hi": "फसल", "pa": "ਫ਼ਸਲ", "or": "ଫସଲ", "bn": "ফসল", "mr": "पीक"}.get(lang, "फसल")
+    return CROP_LABELS.get(crop, {}).get(lang, crop or fallback)
 
 
-def sanitize_for_tts(text: str) -> str:
+def sanitize_for_tts(text: str, lang: str = "hi") -> str:
     """Remove markdown, emojis, and symbols so output reads naturally aloud."""
     cleaned = str(text or "")
     cleaned = re.sub(r"[*_`~#>|•●▪▫✓✔🌾🌧️📞📱]+", " ", cleaned)
     cleaned = re.sub(r"\s*[-–—]\s+", ", ", cleaned)
-    cleaned = re.sub(r"\s*/\s*", " या ", cleaned)
-    cleaned = cleaned.replace("%", " प्रतिशत").replace("₹", " रुपये ").replace("/", " ")
+    or_word = {"hi": " या ", "pa": " ਜਾਂ ", "or": " କିମ୍ବା ", "bn": " বা ", "mr": " किंवा "}.get(lang, " या ")
+    pct_word = {"hi": " प्रतिशत", "pa": " ਪ੍ਰਤੀਸ਼ਤ", "or": " ପ୍ରତିଶତ", "bn": " শতাংশ", "mr": " टक्के"}.get(lang, " प्रतिशत")
+    rs_word = {"hi": " रुपये ", "pa": " ਰੁਪਏ ", "or": " ଟଙ୍କା ", "bn": " টাকা ", "mr": " रुपये "}.get(lang, " रुपये ")
+    cleaned = re.sub(r"\s*/\s*", or_word, cleaned)
+    cleaned = cleaned.replace("%", pct_word).replace("₹", rs_word).replace("/", " ")
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned
 
@@ -255,13 +280,14 @@ def sanitize_for_tts(text: str) -> str:
 def get_advisory(crop: str, location: str = "", lang: str = "hi") -> dict[str, Any]:
     lang = lang if lang in ("hi", "pa", "or", "bn", "mr") else "hi"
     points = APPROVED_ADVISORIES.get(crop, APPROVED_ADVISORIES["Wheat"]).get(lang) or APPROVED_ADVISORIES["Wheat"]["hi"]
-    loc_note = f"{location} के लिए " if (location and lang == "hi") else ""
+    loc_text = location_display(location, lang)
+    loc_note = f"{loc_text} के लिए " if (loc_text and lang == "hi") else ""
     return {
         "tool": "get_advisory",
         "crop": crop or "Wheat",
         "location": location or "",
         "points": points[:3],
-        "spoken": sanitize_for_tts(f"{loc_note}{' '.join(points[:3])}"),
+        "spoken": sanitize_for_tts(f"{loc_note}{' '.join(points[:3])}", lang=lang),
         "kbVerified": True,
     }
 
@@ -350,7 +376,7 @@ def crop_health(crop: str, symptoms: str, photo: str = "", lang: str = "hi") -> 
 
 def crop_recommendation(location: str = "", season: str = "", lang: str = "hi") -> dict[str, Any]:
     lang = lang if lang in ("hi", "pa", "or", "bn", "mr") else "hi"
-    loc = location or {"hi": "आपके इलाके", "pa": "ਤੁਹਾਡੇ ਇਲਾਕੇ", "or": "ଆପଣଙ୍କ ଅଞ୍ଚଳ", "bn": "আপনার এলাকায়", "mr": "तुमच्या भागात"}[lang]
+    loc = location_display(location, lang) or {"hi": "आपके इलाके", "pa": "ਤੁਹਾਡੇ ਇਲਾਕੇ", "or": "ଆପଣଙ୍କ ଅଞ୍ଚଳ", "bn": "আপনার এলাকায়", "mr": "तुमच्या भागात"}[lang]
     msg = {
         "hi": f"{loc} में कम पानी और अच्छे मंडी भाव के हिसाब से चना, सरसों या बाजरा उगाना अच्छा विकल्प है। बीज लेने से पहले अपने कृषि विज्ञान केंद्र से उन्नत किस्म पूछ लें।",
         "pa": f"{loc} ਵਿੱਚ ਘੱਟ ਪਾਣੀ ਅਤੇ ਵਧੀਆ ਮੰਡੀ ਭਾਅ ਲਈ ਛੋਲੇ, ਸਰ੍ਹੋਂ ਜਾਂ ਮੱਕੀ ਵਧੀਆ ਵਿਕਲਪ ਹਨ।",
@@ -358,7 +384,7 @@ def crop_recommendation(location: str = "", season: str = "", lang: str = "hi") 
         "bn": f"{loc} কম পানি আর ভালো বাজার দরের জন্য ছোলা, সরিষা বা ভুট্টা চাষ করা ভালো।",
         "mr": f"{loc} मध्ये कमी पाण्यात आणि चांगल्या भावासाठी हरभरा, ज्वारी किंवा बाजरी हा चांगला पर्याय आहे.",
     }[lang]
-    return {"tool": "crop_recommendation", "location": location, "spoken": sanitize_for_tts(msg), "kbVerified": True}
+    return {"tool": "crop_recommendation", "location": location, "spoken": sanitize_for_tts(msg, lang=lang), "kbVerified": True}
 
 
 def mandi_price(crop: str, market: str = "", lang: str = "hi") -> dict[str, Any]:
@@ -372,11 +398,13 @@ def mandi_price(crop: str, market: str = "", lang: str = "hi") -> dict[str, Any]
             "bn": f"{c_name} এর বাজার দর এখন পাওয়া যাচ্ছে না। অনুগ্রহ করে কাছের মান্ডিতে খোঁজ নিন।",
             "mr": f"{c_name} चा ताजा बाजारभाव सध्या उपलब्ध नाही. कृपया जवळच्या बाजार समितीत चौकशी करा.",
         }[lang]
-        return {"tool": "mandi_price", "crop": crop, "market": market, "available": False, "spoken": sanitize_for_tts(missing_msg), "kbVerified": True}
+        return {"tool": "mandi_price", "crop": crop, "market": market, "available": False, "spoken": sanitize_for_tts(missing_msg, lang=lang), "kbVerified": True}
 
     info = MANDI_PRICES[crop]
     price_words = info["words"].get(lang, info["words"]["hi"])
-    mandi_name = market or info["market"]
+    market_dict = info["market"]
+    default_market = market_dict.get(lang, market_dict["hi"]) if isinstance(market_dict, dict) else str(market_dict)
+    mandi_name = location_display(market, lang) if market else default_market
     msg = {
         "hi": f"{mandi_name} में {c_name} का भाव आज {price_words} प्रति क्विंटल है। बेचने से पहले आज की ताज़ा बोली ज़रूर पक्की कर लें।",
         "pa": f"{mandi_name} ਵਿੱਚ {c_name} ਦਾ ਭਾਅ ਅੱਜ {price_words} ਪ੍ਰਤੀ ਕੁਇੰਟਲ ਹੈ।",
@@ -384,7 +412,7 @@ def mandi_price(crop: str, market: str = "", lang: str = "hi") -> dict[str, Any]
         "bn": f"{mandi_name} তে {c_name} এর দর আজ {price_words} প্রতি কুইন্টাল।",
         "mr": f"{mandi_name} मध्ये {c_name} चा भाव आज {price_words} प्रति क्विंटल आहे.",
     }[lang]
-    return {"tool": "mandi_price", "crop": crop, "market": mandi_name, "available": True, "spoken": sanitize_for_tts(msg), "kbVerified": True}
+    return {"tool": "mandi_price", "crop": crop, "market": mandi_name, "available": True, "spoken": sanitize_for_tts(msg, lang=lang), "kbVerified": True}
 
 
 def offline_cache_payload() -> dict[str, Any]:

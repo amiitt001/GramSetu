@@ -1,7 +1,9 @@
 *
 !app.py
 !requirements.txt
-!gramsetu/
-!gramsetu/**
+!backend/
+!backend/**
 !public/
 !public/**
+**/__pycache__/
+**/*.pyc

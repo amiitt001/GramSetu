@@ -6,6 +6,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from .knowledge_base import (
+    crop_display,
     crop_health,
     crop_recommendation,
     get_advisory,
@@ -41,6 +42,9 @@ COPY: dict[str, dict[str, Any]] = {
         "slower": "ठीक है, अब मैं धीरे बोलूँगा।",
         "lang_switched": "ठीक है, अब हम हिंदी में बात करेंगे।",
         "goodbye": "आप कभी भी कॉल कर सकते हैं या ऐप खोल सकते हैं। धन्यवाद! फसल अच्छी हो। नमस्ते!",
+        "delete_confirm_ask": "क्या आप वाकई अपना प्रोफ़ाइल, रिपोर्ट और फोटो हमेशा के लिए हटाना चाहते हैं? हाँ या नहीं बोलें।",
+        "delete_done": "आपका प्रोफ़ाइल, रिपोर्ट और फोटो हटा दिए गए हैं।",
+        "delete_cancelled": "ठीक है, आपका कोई भी डेटा नहीं हटाया गया है।",
         "tod": {"morning": "सुप्रभात।", "afternoon": "शुभ दोपहर।", "evening": "शुभ संध्या।"},
     },
     "pa": {
@@ -63,6 +67,9 @@ COPY: dict[str, dict[str, Any]] = {
         "slower": "ਠੀਕ ਹੈ, ਹੁਣ ਮੈਂ ਹੌਲੀ ਬੋਲਾਂਗਾ।",
         "lang_switched": "ਠੀਕ ਹੈ, ਹੁਣ ਅਸੀਂ ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਕਰਾਂਗੇ।",
         "goodbye": "ਤੁਸੀਂ ਕਦੇ ਵੀ ਕਾਲ ਕਰ ਸਕਦੇ ਹੋ। ਧੰਨਵਾਦ! ਫ਼ਸਲ ਵਧੀਆ ਹੋਵੇ। ਸਤ ਸ੍ਰੀ ਅਕਾਲ!",
+        "delete_confirm_ask": "ਕੀ ਤੁਸੀਂ ਸੱਚਮੁੱਚ ਆਪਣਾ ਪ੍ਰੋਫਾਈਲ, ਰਿਪੋਰਟਾਂ ਅਤੇ ਫੋਟੋਆਂ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਹਾਂ ਜਾਂ ਨਹੀਂ ਬੋਲੋ।",
+        "delete_done": "ਤੁਹਾਡਾ ਪ੍ਰੋਫਾਈਲ, ਰਿਪੋਰਟਾਂ ਅਤੇ ਫੋਟੋਆਂ ਮਿਟਾ ਦਿੱਤੀਆਂ ਗਈਆਂ ਹਨ।",
+        "delete_cancelled": "ਠੀਕ ਹੈ, ਤੁਹਾਡਾ ਕੋਈ ਵੀ ਡੇਟਾ ਨਹੀਂ ਮਿਟਾਇਆ ਗਿਆ ਹੈ।",
         "tod": {"morning": "ਸ਼ੁਭ ਸਵੇਰ।", "afternoon": "ਸ਼ੁਭ ਦੁਪਹਿਰ।", "evening": "ਸ਼ੁਭ ਸ਼ਾਮ।"},
     },
     "or": {
@@ -85,6 +92,9 @@ COPY: dict[str, dict[str, Any]] = {
         "slower": "ଠିକ୍ ଅଛି, ଏବେ ମୁଁ ଧୀରେ କହିବି।",
         "lang_switched": "ଠିକ୍ ଅଛି, ଏବେ ଆମେ ଓଡ଼ିଆରେ କଥା ହେବା।",
         "goodbye": "ଆପଣ ଯେକୌଣସି ସମୟରେ କଲ୍ କରିପାରିବେ। ଧନ୍ୟବାଦ! ନମସ୍କାର!",
+        "delete_confirm_ask": "ଆପଣ ନିଶ୍ଚିତ ଭାବରେ ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍, ରିପୋର୍ଟ ଏବଂ ଫଟୋ ସବୁଦିନ ପାଇଁ ଲିଭାଇବାକୁ ଚାହୁଁଛନ୍ତି କି? ହଁ କିମ୍ବା ନାହିଁ କୁହନ୍ତୁ।",
+        "delete_done": "ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍, ରିପୋର୍ଟ ଏବଂ ଫଟୋ ଲିଭାଇ ଦିଆଯାଇଛି।",
+        "delete_cancelled": "ଠିକ୍ ଅଛି, ଆପଣଙ୍କ କୌଣସି ତଥ୍ୟ ଲିଭାଯାଇନାହିଁ।",
         "tod": {"morning": "ସୁପ୍ରଭାତ।", "afternoon": "ଶୁଭ ମଧ୍ୟାହ୍ନ।", "evening": "ଶୁଭ ସନ୍ଧ୍ୟା।"},
     },
     "bn": {
@@ -107,6 +117,9 @@ COPY: dict[str, dict[str, Any]] = {
         "slower": "ঠিক আছে, এখন আমি ধীরে বলবো।",
         "lang_switched": "ঠিক আছে, এখন আমরা বাংলায় কথা বলবো।",
         "goodbye": "আপনি যেকোনো সময় কল করতে বা অ্যাপ খুলতে পারেন। ধন্যবাদ! ফসল ভালো হোক। নমস্কার!",
+        "delete_confirm_ask": "আপনি কি সত্যিই আপনার প্রোফাইল, রিপোর্ট এবং ছবি চিরতরে মুছে ফেলতে চান? হ্যাঁ বা না বলুন।",
+        "delete_done": "আপনার প্রোফাইল, রিপোর্ট এবং ছবি মুছে ফেলা হয়েছে।",
+        "delete_cancelled": "ঠিক আছে, আপনার কোনো তথ্য মুছে ফেলা হয়নি।",
         "tod": {"morning": "সুপ্রভাত।", "afternoon": "শুভ দুপুর।", "evening": "শুভ সন্ধ্যা।"},
     },
     "mr": {
@@ -129,6 +142,9 @@ COPY: dict[str, dict[str, Any]] = {
         "slower": "ठीक आहे, आता मी हळू बोलेन.",
         "lang_switched": "ठीक आहे, आता आपण मराठीत बोलूया.",
         "goodbye": "तुम्ही कधीही कॉल करू शकता. धन्यवाद! पीक चांगले येवो. नमस्कार!",
+        "delete_confirm_ask": "तुम्हाला तुमचे प्रोफाइल, अहवाल आणि फोटो कायमचे मिटवायचे आहेत का? हो किंवा नाही बोला.",
+        "delete_done": "तुमचे प्रोफाइल, अहवाल आणि फोटो हटवले आहेत.",
+        "delete_cancelled": "ठीक आहे, तुमचा कोणताही डेटा हटवलेला नाही.",
         "tod": {"morning": "सुप्रभात.", "afternoon": "शुभ दुपार.", "evening": "शुभ संध्याकाळ."},
     },
 }
@@ -178,6 +194,15 @@ CROP_PATTERNS = [
 YES_RE = re.compile(r"^(?:हाँ|हां|हा|होय?|जी|सब\s*सही|सही|ठीक|बरोबर|ਹਾਂ|ਹੋ|ହଁ|হ্যাঁ|haan|han|ho|hoy|yes|yeah|yep|ok|okay|sahi|samajh\s*aaya|batao|bataiye|aur\s*batao|ha\s*ji)(?:$|[\s,.!।])", re.I)
 NO_RE = re.compile(r"^(?:नहीं|नही|नाही|नको|ना|ਨਹੀਂ|ਨਾ|ନାହିଁ|না|nahi|na|nako|no|nope|done|bas|khatam|ho\s*gaya|nahi\s*chahiye|band\s*karo)(?:$|[\s,.!।])", re.I)
 OFF_TOPIC_RE = re.compile(r"\b(?:cricket|movie|film|song|music|politics|election|prime\s*minister|bitcoin|stock\s*market|joke|football|ipl)\b", re.I)
+DELETE_DATA_RE = re.compile(
+    r"(?:मेरा\s*(?:डेटा|डाटा|रिकॉर्ड|प्रोफाइल|खाता)\s*(?:मिटा|हटा|साफ|डिलीट)|मेरी\s*जानकारी\s*(?:मिटा|हटा)|"
+    r"ਮੇਰਾ\s*(?:ਡੇਟਾ|ਡਾਟਾ|ਰਿਕਾਰਡ|ਪ੍ਰੋਫਾਈਲ)\s*(?:ਮਿਟਾ|ਹਟਾ|ਸਾਫ਼)|"
+    r"ମୋ\s*(?:ତଥ୍ୟ|ଡାଟା|ରେକର୍ଡ|ପ୍ରୋଫାଇଲ୍)\s*(?:ଲିଭା|ହଟା)|"
+    r"আমার\s*(?:তথ্য|ডেটা|ডাটা|প্রোফাইল)\s*(?:মুছ|হটা)|"
+    r"माझा\s*(?:डेटा|डाटा|माहिती|प्रोफाइल)\s*(?:मिटव|हटव|काढ)|"
+    r"\b(?:delete\s+my\s+data|erase\s+my\s+data|mera\s+data\s+mitao|remove\s+my\s+data)\b)",
+    re.I,
+)
 LOCATION_STOPWORDS = re.compile(r"^(?:bhav|bhaa|price|rate|dara|dor|kya|mein|ka|ki|ke|da|di|er|ra|भाव|दर|दोर|क्या|में|का)$", re.I)
 
 
@@ -231,7 +256,7 @@ def _classify_intent(text: str) -> str:
         return "advisory"
     if re.match(r"^(?:2|do|don|dui|दो|दोन|ਦੋ|ଦୁଇ|দুই)(\b|,|$)", t) or re.search(r"bimari|disease|pest|rog|keed|कीड़|कीड|बीमारी|रोग|peela|daag|patte|leaf|patti|jal\s*gaya|sookh|ਬਿਮਾਰੀ|ରୋଗ|রোগ", t, re.I):
         return "crop_health"
-    if re.match(r"^(?:3|teen|tin|tini|tinn|तीन|ਤਿੰਨ|ତିନି|তিন)(\b|,|$)", t) or re.search(r"nuksan|damage|kharab|barbad|claim|form|khyati|khoti|नुकसान|खराब|नुकसानी|पीक\s*नुकसान|ਨੁਕਸਾਨ|କ୍ଷତି|ক্ষতি", t, re.I):
+    if re.match(r"^(?:3|teen|tin|tini|tinn|तीन|ਤਿੰਨ|ତିନି|তিন)(\b|,|$)", t) or re.search(r"nuksan|damage|kharab|barbad|claim|form|khyati|khoti|नुकसान|खराब|ख़राब|बर्बाद|नष्ट|नुकसानी|पीक\s*नुकसान|ਨੁਕਸਾਨ|ਖ਼ਰਾਬ|ਖਰਾਬ|ਬਰਬਾਦ|ਨਸ਼ਟ|କ୍ଷତି|ନଷ୍ଟ|ଖରାପ|ক্ষতি|নষ্ট|খারাপ", t, re.I):
         return "crop_loss"
     if re.match(r"^(?:4|chaar|char|chari|चार|ਚਾਰ|ଚାରି|চার)(\b|,|$)", t) or re.search(r"mandi|bhav|bhaa|price|rate|dor|dara|भाव|मंडी|बाजार|ਮੰਡੀ|ਭਾਅ|ମଣ୍ଡି|ଦର|মান্ডি|দর", t, re.I):
         return "mandi"
@@ -309,7 +334,7 @@ def _push_history(session: dict[str, Any]) -> list[dict[str, Any]]:
 
 def _reply(session: dict[str, Any], spoken: str, *, stage: str | None = None, options: list[dict[str, str]] | None = None, tool_calls: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     lang = session["lang"]
-    clean = sanitize_for_tts(spoken)
+    clean = sanitize_for_tts(spoken, lang=lang)
     return {
         **session,
         "stage": stage if stage is not None else session["stage"],
@@ -318,6 +343,76 @@ def _reply(session: dict[str, Any], spoken: str, *, stage: str | None = None, op
         "options": options if options is not None else DEFAULT_OPTIONS[lang],
         "toolCalls": tool_calls or [],
     }
+
+
+def _completed_label(kind: str, lang: str, crop: str = "") -> str:
+    c = crop_display(crop, lang) if crop else ""
+    labels = {
+        "advisory": {
+            "hi": f"{c} की सलाह",
+            "pa": f"{c} ਦੀ ਸਲਾਹ",
+            "or": f"{c} ପରାମର୍ଶ",
+            "bn": f"{c} এর পরামর্শ",
+            "mr": f"{c} चा सल्ला",
+        },
+        "irrigation": {
+            "hi": f"{c} की सिंचाई",
+            "pa": f"{c} ਦੀ ਸਿੰਚਾਈ",
+            "or": f"{c} ଜଳସେଚਨ",
+            "bn": f"{c} এর সেচ",
+            "mr": f"{c} ची सिंचन",
+        },
+        "yield": {
+            "hi": f"{c} की पैदावार",
+            "pa": f"{c} ਦਾ ਝਾੜ",
+            "or": f"{c} ଅମଳ",
+            "bn": f"{c} এর ফলন",
+            "mr": f"{c} चे उत्पादन",
+        },
+        "recommend": {
+            "hi": "फसल सुझाव",
+            "pa": "ਫ਼ਸਲ ਸੁਝਾਅ",
+            "or": "ଫସଲ ସୁପାରିଶ",
+            "bn": "ফসল পরামর্শ",
+            "mr": "पीक शिफारस",
+        },
+        "mandi": {
+            "hi": f"{c} का मंडी भाव",
+            "pa": f"{c} ਦਾ ਮੰਡੀ ਭਾਅ",
+            "or": f"{c} ମଣ୍ଡି ଦର",
+            "bn": f"{c} এর মান্ডির দর",
+            "mr": f"{c} चा बाजारभाव",
+        },
+        "crop_health": {
+            "hi": "फसल की बीमारी की जाँच",
+            "pa": "ਫ਼ਸਲ ਦੀ ਬਿਮਾਰੀ ਦੀ ਜਾਂਚ",
+            "or": "ଫସଲ ରୋଗ ଯାଞ୍ଚ",
+            "bn": "ফসলের রোগ পরীক্ষা",
+            "mr": "पिकाच्या रोगाची तपासणी",
+        },
+        "crop_loss": {
+            "hi": "फसल नुकसान रिपोर्ट",
+            "pa": "ਫ਼ਸਲ ਨੁਕਸਾਨ ਰਿਪੋਰਟ",
+            "or": "ଫସଲ କ୍ଷତି ରିପୋର୍ଟ",
+            "bn": "ফসলের ক্ষতির রিপোর্ট",
+            "mr": "पीक नुकसान अहवाल",
+        },
+    }
+    return labels.get(kind, {}).get(lang) or labels.get(kind, {}).get("hi") or ""
+
+
+def _ending_summary(items: list[str], lang: str) -> str:
+    if not items:
+        return ""
+    joined = ", ".join(items)
+    templates = {
+        "hi": f"आज हमने {joined} पर बात की। ",
+        "pa": f"ਅੱਜ ਅਸੀਂ {joined} ਬਾਰੇ ਗੱਲ ਕੀਤੀ। ",
+        "or": f"ଆଜି ଆମେ {joined} ବିଷୟରେ କଥା ହେଲୁ। ",
+        "bn": f"আজ আমরা {joined} নিয়ে কথা বললাম। ",
+        "mr": f"आज आपण {joined} यावर बोललो. ",
+    }
+    return templates.get(lang, templates["hi"])
 
 
 def _execute_intent(session: dict[str, Any], intent: str, text: str, photo: str = "") -> dict[str, Any]:
@@ -330,8 +425,8 @@ def _execute_intent(session: dict[str, Any], intent: str, text: str, photo: str 
         if not crop:
             return _reply({**session, "pendingIntent": "advisory", "pendingSlot": "crop"}, copy["ask_crop"], stage="slot_fill", options=[])
         res = get_advisory(crop, location, lang)
-        session["completedSummary"].append(f"{crop} advisory")
-        initial_points = sanitize_for_tts(" ".join(res["points"][:2]))
+        session["completedSummary"].append(_completed_label("advisory", lang, crop))
+        initial_points = sanitize_for_tts(" ".join(res["points"][:2]), lang=lang)
         return _reply(
             {**session, "lastTool": res, "pendingIntent": "advisory"},
             f"{initial_points} {copy['more_detail_ask']}",
@@ -344,41 +439,41 @@ def _execute_intent(session: dict[str, Any], intent: str, text: str, photo: str 
         if not crop:
             return _reply({**session, "pendingIntent": "irrigation", "pendingSlot": "crop"}, copy["ask_crop"], stage="slot_fill", options=[])
         res = irrigation_advisor(crop, location, lang=lang)
-        session["completedSummary"].append(f"{crop} irrigation")
+        session["completedSummary"].append(_completed_label("irrigation", lang, crop))
         return _reply({**session, "lastTool": res}, f"{res['spoken']} {copy['satisfaction_ask']}", stage="satisfaction", options=[], tool_calls=[res])
 
     if intent == "yield":
         if not crop:
             return _reply({**session, "pendingIntent": "yield", "pendingSlot": "crop"}, copy["ask_crop"], stage="slot_fill", options=[])
         res = yield_forecast(crop, location, lang=lang)
-        session["completedSummary"].append(f"{crop} yield forecast")
+        session["completedSummary"].append(_completed_label("yield", lang, crop))
         return _reply({**session, "lastTool": res}, f"{res['spoken']} {copy['satisfaction_ask']}", stage="satisfaction", options=[], tool_calls=[res])
 
     if intent == "recommend":
         if not location:
             return _reply({**session, "pendingIntent": "recommend", "pendingSlot": "location"}, copy["ask_location"], stage="slot_fill", options=[])
         res = crop_recommendation(location, lang=lang)
-        session["completedSummary"].append("crop recommendation")
+        session["completedSummary"].append(_completed_label("recommend", lang))
         return _reply({**session, "lastTool": res}, f"{res['spoken']} {copy['satisfaction_ask']}", stage="satisfaction", options=[], tool_calls=[res])
 
     if intent == "mandi":
         if not crop:
             return _reply({**session, "pendingIntent": "mandi", "pendingSlot": "crop"}, copy["ask_crop"], stage="slot_fill", options=[])
         res = mandi_price(crop, location, lang=lang)
-        session["completedSummary"].append(f"{crop} mandi price")
+        session["completedSummary"].append(_completed_label("mandi", lang, crop))
         return _reply({**session, "lastTool": res}, f"{res['spoken']} {copy['satisfaction_ask']}", stage="satisfaction", options=[], tool_calls=[res])
 
     if intent == "crop_health":
         if not text or (re.match(r"^(?:2|do|don|dui|दो|दोन|ਦੋ|ଦୁଇ|দুই)$", text.strip(), re.I) and not photo):
             return _reply({**session, "pendingIntent": "crop_health", "pendingSlot": "symptoms"}, copy["ask_problem"], stage="slot_fill", options=[])
         res = crop_health(crop, text, photo, lang=lang)
-        session["completedSummary"].append("crop health check")
+        session["completedSummary"].append(_completed_label("crop_health", lang))
         return _reply({**session, "lastTool": res}, f"{res['spoken']} {copy['satisfaction_ask']}", stage="satisfaction", options=[], tool_calls=[res])
 
     if intent == "crop_loss":
         fs = create_loss_session(lang)
         tool_calls: list[dict[str, Any]] = []
-        if re.search(r"barish|rain|gehu|wheat|cotton|kapas|narm|khed|songaon|acre|kal|aaj|कल|काल|बारिश|पाऊस|ਮੀਂਹ|ବର୍ଷା|বৃষ্টি", text, re.I):
+        if re.search(r"barish|rain|gehu|wheat|cotton|kapas|narm|khed|songaon|acre|kal|aaj|कल|काल|बारिश|पाऊस|खराब|नष्ट|ਮੀਂਹ|ਖ਼ਰਾਬ|ਕੱਲ੍ਹ|ਅੱਜ|ବର୍ଷା|ଖରାପ|ନଷ୍ଟ|କାଲି|বৃষ্টি|খারাপ|নষ্ট|গতকাল", text, re.I):
             fs = advance_loss_session(fs, text, lang=lang, photo_data=photo)
             tool_calls = [
                 {"tool": "form_fill", "field": f, "value": fs["fields"][f]["value"]}
@@ -445,7 +540,7 @@ def advance_assistant_session(
         return _reply({**s, "formSession": None}, copy["options_intro"], stage="menu", options=DEFAULT_OPTIONS[lang])
 
     switched = _detect_language_switch(text)
-    if re.search(r"\bbhasha\s*badlo\b|\bchange\s*language\b|भाषा\s*बदलो|भाषा\s*बदला|ਭਾਸ਼ਾ\s*ਬਦਲੋ", text, re.I) and not switched:
+    if re.search(r"\bbhasha\s*badlo\b|\bchange\s*language\b|भाषा\s*बदलो|भाषा\s*बदला|ਭਾਸ਼ਾ\s*ਬਦਲੋ|ଭାଷା\s*ବଦଳ|ভাষা\s*বদল", text, re.I) and not switched:
         s["history"] = _push_history(s)
         return _reply(
             {**s, "pendingSlot": "language"},
@@ -503,6 +598,23 @@ def advance_assistant_session(
             return _reply(s, f"{COPY['hi']['lang_switched']} {COPY['hi']['options_intro']}", stage="menu", options=DEFAULT_OPTIONS["hi"])
         return _reply(s, copy["ask_language"], stage="language_select")
 
+    if s.get("stage") == "delete_confirm":
+        if YES_RE.match(text):
+            cleared_profile = {"name": "", "language": "", "village": "", "crops": []}
+            return _reply(
+                {**s, "formSession": None, "reportSubmittedId": "", "profile": cleared_profile},
+                f"{copy['delete_done']} {copy['more_ask']}",
+                stage="ask_more",
+                options=DEFAULT_OPTIONS[lang],
+                tool_calls=[{"tool": "delete_my_data", "confirmed": True}],
+            )
+        if NO_RE.match(text):
+            return _reply(s, f"{copy['delete_cancelled']} {copy['more_ask']}", stage="ask_more", options=DEFAULT_OPTIONS[lang])
+        return _reply(s, copy["delete_confirm_ask"], stage="delete_confirm", options=[])
+
+    if DELETE_DATA_RE.search(text):
+        return _reply(s, copy["delete_confirm_ask"], stage="delete_confirm", options=[])
+
     if s["stage"] == "form_fill" and s.get("formSession"):
         next_fs = advance_loss_session(s["formSession"], text, lang=lang, photo_data=photo)
         s["formSession"] = next_fs
@@ -512,12 +624,21 @@ def advance_assistant_session(
             if f in next_fs.get("fields", {})
         ]
         if next_fs["stage"] == "done" and next_fs.get("readyToSubmit"):
-            s["completedSummary"].append("crop damage report")
+            s["completedSummary"].append(_completed_label("crop_loss", lang))
             return _reply(
                 s,
                 f"{next_fs['prompt']} {copy['satisfaction_ask']}",
                 stage="satisfaction",
                 options=[],
+                tool_calls=tool_calls,
+            )
+        if next_fs["stage"] == "cancelled":
+            s["formSession"] = None
+            return _reply(
+                s,
+                f"{next_fs['prompt']} {copy['more_ask']}",
+                stage="ask_more",
+                options=DEFAULT_OPTIONS[lang],
                 tool_calls=tool_calls,
             )
         return _reply(s, next_fs["prompt"], stage="form_fill", options=[], tool_calls=tool_calls)
@@ -555,9 +676,7 @@ def advance_assistant_session(
             return _reply(s, copy["simpler_help"], stage="ask_more")
 
     if s["stage"] in ("ask_more", "menu", "paused") and NO_RE.match(text):
-        done_note = ""
-        if s["completedSummary"] and lang == "hi":
-            done_note = f"आज हमने {', '.join(s['completedSummary'])} पर बात की। "
+        done_note = _ending_summary(s["completedSummary"], lang)
         return _reply({**s, "ended": True}, f"{done_note}{copy['goodbye']}", stage="ended", options=[])
 
     intent = _classify_intent(text)

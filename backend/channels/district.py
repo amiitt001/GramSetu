@@ -15,6 +15,7 @@ from fastapi import Request, Response
 from fastapi.responses import JSONResponse
 
 from ..services.speech import handle_voice
+from ..security import client_ip_for_request
 from ..store import Store, invalid
 from .http import read_json_input
 
@@ -89,7 +90,7 @@ def create_district_handler(store: Store, *, officer_key: str | None = None, kvk
         role = sessions.get(token, {}).get("role") if token else None
 
         if subpath == "session" and request.method == "POST":
-            ip = request.client.host if request.client else "unknown"
+            ip = client_ip_for_request(request)
             if attempts.get(ip, {}).get("count", 0) >= 10:
                 raise invalid("Too many attempts. Try again in a minute.", 429)
             data = await read_json_input(request)

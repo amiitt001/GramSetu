@@ -35,6 +35,16 @@ const paths = {
 export const icon = (name, size=20) => '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(paths[name]||'')+'</svg>';
 export const esc = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const $ = (s,root=document) => root.querySelector(s);
+export function virtualPhone(app, screen) {
+  return `<section class="device-stage channel-stage" aria-label="${esc(app)} virtual phone">
+    <div class="handset channel-handset"><div class="phone-glass">
+      <div class="phone-status"><strong>${esc(app)}</strong><i class="phone-camera" aria-hidden="true"></i>
+        <span aria-hidden="true">${icon('signal',13)}<i class="device-battery"></i></span></div>
+      ${screen}
+      <div class="phone-chin" aria-hidden="true"><i></i></div>
+    </div></div></section>`;
+}
+
 export function message(text) {
   const toast=$('#notice');toast.textContent=text;toast.classList.add('visible');
   clearTimeout(message.timer);message.timer=setTimeout(()=>toast.classList.remove('visible'),4500);

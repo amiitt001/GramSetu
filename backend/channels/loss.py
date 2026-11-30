@@ -10,10 +10,13 @@ from ..store import Store, invalid
 MSG_ID_RE = re.compile(r"^[\w-]{1,100}$")
 
 
+SUPPORTED_LOSS_LANGS = ("hi", "pa", "or", "bn", "mr")
+
+
 def _clean_loss_session(raw: Any, language: str) -> dict[str, Any]:
     if not isinstance(raw, dict):
         return create_loss_session(language)
-    lang = raw.get("lang") if raw.get("lang") in ("hi", "mr") else language
+    lang = raw.get("lang") if raw.get("lang") in SUPPORTED_LOSS_LANGS else language
     fields: dict[str, Any] = {}
     raw_fields = raw.get("fields")
     if isinstance(raw_fields, dict):
@@ -21,10 +24,9 @@ def _clean_loss_session(raw: Any, language: str) -> dict[str, Any]:
             entry = raw_fields.get(key)
             if isinstance(entry, dict) and isinstance(entry.get("value"), str):
                 cleaned: dict[str, Any] = {"value": entry["value"][:160]}
-                if isinstance(entry.get("hi"), str):
-                    cleaned["hi"] = entry["hi"][:160]
-                if isinstance(entry.get("mr"), str):
-                    cleaned["mr"] = entry["mr"][:160]
+                for lk in SUPPORTED_LOSS_LANGS:
+                    if isinstance(entry.get(lk), str):
+                        cleaned[lk] = entry[lk][:160]
                 if key == "photo" and isinstance(entry.get("dataUrl"), str):
                     cleaned["dataUrl"] = entry["dataUrl"]
                 fields[key] = cleaned
@@ -32,20 +34,23 @@ def _clean_loss_session(raw: Any, language: str) -> dict[str, Any]:
     retries_int = max(0, min(20, int(retries))) if isinstance(retries, (int, float)) and not isinstance(retries, bool) else 0
     return {
         **create_loss_session(lang),
-        "stage": raw.get("stage") if raw.get("stage") in ("collecting", "confirm", "done") else "collecting",
+        "stage": raw.get("stage") if raw.get("stage") in ("collecting", "confirm", "consent", "consent_declined", "done", "cancelled") else "collecting",
         "askingField": raw.get("askingField")[:32] if isinstance(raw.get("askingField"), str) else "opening",
         "fields": fields,
         "retries": retries_int,
         "summary": raw.get("summary")[:1200] if isinstance(raw.get("summary"), str) else "",
         "readyToSubmit": raw.get("readyToSubmit") is True,
+        "shareConsent": raw.get("shareConsent") is True,
+        "consentAt": raw.get("consentAt")[:64] if isinstance(raw.get("consentAt"), str) else "",
+        "consentPurpose": raw.get("consentPurpose")[:120] if isinstance(raw.get("consentPurpose"), str) else "",
     }
 
 
 def loss_turn(data: dict[str, Any]) -> dict[str, Any]:
     req_lang = data.get("language")
-    if req_lang is not None and req_lang not in ("hi", "mr"):
-        raise invalid("Choose Hindi or Marathi.")
-    language = "mr" if req_lang == "mr" else "hi"
+    if req_lang is not None and req_lang not in SUPPORTED_LOSS_LANGS:
+        raise invalid("Choose Hindi, Punjabi, Odia, Bengali, or Marathi.")
+    language = req_lang if req_lang in SUPPORTED_LOSS_LANGS else "hi"
     text = "" if data.get("text") is None else str(data.get("text"))
     if len(text) > 1200:
         raise invalid("Spoken text is too long.")
@@ -72,9 +77,9 @@ def submit_loss_report(store: Store, data: dict[str, Any]) -> dict[str, Any]:
     if data.get("shareConsent") is not True:
         raise invalid("Permission to share this report with district staff is required.", 403)
     req_lang = data.get("language")
-    if req_lang is not None and req_lang not in ("hi", "mr"):
-        raise invalid("Choose Hindi or Marathi.")
-    language = "mr" if req_lang == "mr" else "hi"
+    if req_lang is not None and req_lang not in SUPPORTED_LOSS_LANGS:
+        raise invalid("Choose Hindi, Punjabi, Odia, Bengali, or Marathi.")
+    language = req_lang if req_lang in SUPPORTED_LOSS_LANGS else "hi"
 
     raw_fields = data.get("fields") if isinstance(data.get("fields"), dict) else {}
     crop = _slot_display(raw_fields.get("crop"), "value", data.get("crop"))
@@ -109,12 +114,17 @@ def submit_loss_report(store: Store, data: dict[str, Any]) -> dict[str, Any]:
     elif isinstance(raw_fields.get("photo"), dict) and isinstance(raw_fields["photo"].get("dataUrl"), str):
         photo = raw_fields["photo"]["dataUrl"]
 
+    consent_purpose = str(data.get("consentPurpose") or "crop_loss_officer_kvk_review")[:120]
+    consent_at = str(data.get("consentAt") or "")[:64]
     row = store.put_case({
         "id": case_id,
         "source": "field",
         "status": "advice",
         "shareConsent": True,
         "consent": False,
+        "consentAt": consent_at,
+        "consentPurpose": consent_purpose,
+        "farmerId": str(data.get("farmerId") or "")[:64],
         "language": language,
         "village": village,
         "crop": crop,
@@ -128,6 +138,7 @@ def submit_loss_report(store: Store, data: dict[str, Any]) -> dict[str, Any]:
             "area": area,
             "lossDate": loss_date,
             "readyToSubmit": True,
+            "consentPurpose": consent_purpose,
         },
         "smsSummary": {
             "status": "simulated",
@@ -141,8 +152,12 @@ def submit_loss_report(store: Store, data: dict[str, Any]) -> dict[str, Any]:
             "status": row["status"],
             "lossReport": row["lossReport"],
             "advice": row["advice"],
+            "consentAt": row["consentAt"],
+            "consentPurpose": row["consentPurpose"],
         },
         "referenceId": reference_id,
+        "consentAt": row["consentAt"],
+        "consentPurpose": row["consentPurpose"],
         **receipts,
     }
 

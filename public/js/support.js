@@ -1,6 +1,6 @@
 import {mountVillageReadings} from './village-readings.js';
 import {cropPhoto} from './photo.js';
-import {icon,esc,$,message,fieldHints} from './ui.js';
+import {icon,esc,$,message,fieldHints,virtualPhone} from './ui.js';
 import {api,makeId} from './store.js';
 import {listen,speak,stopVoice,getVoiceStatus} from './voice.js';
 const greetingTime=new Date();
@@ -150,8 +150,8 @@ function updateHelperTools(){
 export function renderHelper(){
   leaveSupport();const token=visit;loading=true;
   const avatar='<span class="wa-avatar"><img src="/assets/mark.svg" width="31" height="31" alt=""></span>';
-  $('#content').innerHTML=`<section class="wa-shell" id="helper-panel" aria-label="WhatsApp simulator">
-    <aside class="wa-inbox">
+  const phone=`<section class="wa-shell" id="helper-panel" aria-label="WhatsApp simulator">
+    <aside class="wa-inbox" hidden>
       <div class="wa-brand">${icon('whatsapp',28)} WhatsApp</div>
       <h2>Chats</h2>
       <nav class="wa-threads" aria-label="Conversations">
@@ -160,7 +160,7 @@ export function renderHelper(){
       </nav>
     </aside>
     <div class="wa-room">
-      <header class="wa-contact"><span id="wa-contact-icon">${avatar}</span><div><h2 id="wa-contact-name">GramSetu</h2><small id="wa-contact-sub">Crop helpline</small></div>
+      <header class="wa-contact"><button id="wa-back" aria-label="Back to chats" title="Back to chats">${icon('next',18)}</button><span id="wa-contact-icon">${avatar}</span><div><h2 id="wa-contact-name">GramSetu</h2><small id="wa-contact-sub">Crop helpline</small></div>
         <details id="wa-settings" class="wa-settings"><summary aria-label="Chat settings" title="Chat settings">${icon('settings',21)}</summary><div>
           <h3>Chat settings</h3><label>Reply language<select id="helper-lang">${languageOptions(helperLang)}</select></label>
           <label>Village (optional)<input id="helper-village" maxlength="100" placeholder="Village name" value="${esc(village)}"></label>
@@ -180,7 +180,18 @@ export function renderHelper(){
       </div>
       <section id="wa-updates" class="wa-feed" aria-label="Block updates" hidden><div id="shared-updates"></div></section>
     </div></section>`;
+  $('#content').innerHTML=virtualPhone('WhatsApp',phone);
+  $('#wa-back').onclick=()=>{
+    cancelDictation();stopVoice();playing=null;
+    $('#wa-settings').open=false;
+    $('.wa-room').hidden=true;
+    $('.wa-inbox').hidden=false;
+    $('.wa-threads [aria-pressed="true"]').focus();
+  };
   function openThread(thread){
+    $('.wa-room').hidden=false;
+    $('.wa-inbox').hidden=true;
+    $('#wa-back').focus({preventScroll:true});
     const updates=thread==='updates';
     $('#wa-settings').open=false;$('#wa-settings').hidden=updates;
     $('#wa-chat').hidden=updates;$('#wa-updates').hidden=!updates;
@@ -188,7 +199,7 @@ export function renderHelper(){
     $('#wa-contact-sub').textContent=updates?'District advisories':'Crop helpline';
     $('#wa-contact-icon').innerHTML=updates?'<span class="wa-avatar updates">'+icon('bell',22)+'</span>':avatar;
     document.querySelectorAll('[data-thread]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.thread===thread)));
-    if(!updates)$('#chat-log').scrollTop=$('#chat-log').scrollHeight;
+    if(!updates)paintChat();
   }
   document.querySelectorAll('[data-thread]').forEach(b=>b.onclick=()=>openThread(b.dataset.thread));
   $('#wa-settings').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#wa-settings').open=false;$('#wa-settings summary').focus();}});

@@ -11,11 +11,13 @@ export function setSpeechChannel(value) {
 const browserRecognizer=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
 export async function getVoiceStatus() {
   if(!statusPromise) {
-    statusPromise=fetch('/api/'+channel+'/status',{signal:AbortSignal.timeout(2200)})
-      .then(r=>r.ok?r.json():{}).catch(()=>({}));
+    statusPromise=Promise.all([
+      fetch('/api/'+channel+'/status',{signal:AbortSignal.timeout(2200)}).then(r=>r.ok?r.json():{}).catch(()=>({})),
+      fetch('/api/health',{signal:AbortSignal.timeout(2200)}).then(r=>r.ok?r.json():{}).catch(()=>({})),
+    ]).then(([st,health])=>({...st, bhashiniLanguages: health.bhashiniLanguages || {}}));
   }
-  const {bhashini=false,wispr=false}=await statusPromise;
-  return {bhashini,wispr,microphone:Boolean(browserRecognizer()||(bhashini&&navigator.mediaDevices?.getUserMedia)),
+  const {bhashini=false,wispr=false,bhashiniLanguages={},assistant=false}=await statusPromise;
+  return {bhashini,wispr,bhashiniLanguages,assistant,microphone:Boolean(browserRecognizer()||(bhashini&&navigator.mediaDevices?.getUserMedia)),
     mode:bhashini?'Bhashini':'Demo audio'};
 }
 export function stopVoice() {
@@ -49,12 +51,37 @@ function playUrl(url,onState,token) {
     audio.play().catch(()=>finish(true));
   });
 }
+const NO_DEVICE_VOICE_NOTICE = {
+  hi: 'इस भाषा की आवाज़ इस फ़ोन में उपलब्ध नहीं है। कृपया स्क्रीन पर लिखा उत्तर पढ़ें।',
+  pa: 'ਇਸ ਭਾਸ਼ਾ ਦੀ ਆਵਾਜ਼ ਇਸ ਡਿਵਾਈਸ ਤੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਸਕ੍ਰੀਨ ਤੇ ਪੜ੍ਹੋ।',
+  or: 'ଏହି ଭାଷାର ସ୍ୱର ଏହି ଡିଭାଇସରେ ଉପଲବ୍ଧ ନାହିଁ। ଦୟାକରି ସ୍କ୍ରିନରେ ପଢ଼ନ୍ତୁ।',
+  bn: 'এই ভাষার কণ্ঠ এই ডিভাইসে পাওয়া যাচ্ছে না। অনুগ্রহ করে স্ক্রিনে পড়ুন।',
+  mr: 'या भाषेचा आवाज या डिव्हाइसवर उपलब्ध नाही. कृपया स्क्रीनवर वाचा.',
+};
+
 function sayLocally(text,lang,onState,token,rate=0.9) {
   const synth=window.speechSynthesis;
   const voices=synth?.getVoices()||[];
-  const voice=voices.find(v=>v.lang?.toLowerCase().split(/[-_]/)[0]===lang) ||
-    voices.find(v=>['hi','en'].includes(v.lang?.toLowerCase().split(/[-_]/)[0]));
-  if(!voice) throw new Error('No matching device voice');
+  const voice=voices.find(v=>v.lang?.toLowerCase().split(/[-_]/)[0]===lang);
+  if(!voice) {
+    onState('no-device-voice');
+    const fallback=voices.find(v=>['hi','en'].includes(v.lang?.toLowerCase().split(/[-_]/)[0]));
+    if(!fallback) throw new Error('No matching device voice');
+    const noticeText=fallback.lang?.toLowerCase().startsWith('hi')
+      ? NO_DEVICE_VOICE_NOTICE.hi
+      : 'Device voice is unavailable for this language. Please read the reply on screen.';
+    return new Promise((resolve)=>{
+      const notice=new SpeechSynthesisUtterance(noticeText);
+      notice.voice=fallback;
+      notice.lang=fallback.lang;
+      notice.rate=rate;
+      notice.onend=()=>resolve();
+      notice.onerror=()=>resolve();
+      cancelActive=()=>{notice.onend=notice.onerror=null;synth.cancel();resolve();};
+      if(sequence!==token) return resolve();
+      synth.speak(notice);
+    });
+  }
   return new Promise((resolve,reject)=>{
     const message=new SpeechSynthesisUtterance(text);
     message.voice=voice;
@@ -74,9 +101,10 @@ export async function speak(text,lang='hi',onState=()=>{},rate=0.9) {
   const emit=state=>{if(sequence===token) onState(state);};
   let failed=false;
   try {
-    const {bhashini}=await getVoiceStatus();
+    const {bhashini,bhashiniLanguages={}}=await getVoiceStatus();
     if(token!==sequence) return;
-    if(bhashini) {
+    const langTtsSupported=bhashiniLanguages[lang]?.tts;
+    if(bhashini && langTtsSupported !== false) {
       const controller=new AbortController();
       cancelActive=()=>controller.abort();
       try {
@@ -131,12 +159,13 @@ export function listen(lang='hi',{onResult,onError,onState=()=>{}},wisprWorkspac
   const emit=state=>{if(allowed()) onState(state);};
   const error=msg=>{if(allowed()) {onState('idle');onError(msg);}};
   const begin=async()=>{
-    const {bhashini}=await getVoiceStatus();
+    const {bhashini,bhashiniLanguages={}}=await getVoiceStatus();
     if(!allowed()) return;
+    const langAsrSupported=bhashiniLanguages[lang]?.asr !== false;
     if(wisprWorkspace && !navigator.mediaDevices?.getUserMedia) {
       error('Wispr Flow needs microphone access on localhost or HTTPS.');return;
     }
-    if((wisprWorkspace || bhashini) && navigator.mediaDevices?.getUserMedia) {
+    if((wisprWorkspace || (bhashini && langAsrSupported)) && navigator.mediaDevices?.getUserMedia) {
       const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
       if(!allowed()) {stream.getTracks().forEach(track=>track.stop());return;}
       const Context=window.AudioContext||window.webkitAudioContext;

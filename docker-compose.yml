@@ -2,12 +2,15 @@ services:
   gramsetu:
     build: .
     ports:
-      - "127.0.0.1:${PORT:-3000}:3000"
+      - "${PORT:-3000}:3000"
     volumes:
       - cases:/app/.data
     environment:
       PORT: "3000"
       HOST: "0.0.0.0"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+      RETENTION_DAYS: "${RETENTION_DAYS:-30}"
+      TRUSTED_PROXIES: "${TRUSTED_PROXIES:-}"
       DISTRICT_OFFICER_KEY: "${DISTRICT_OFFICER_KEY:-}"
       DISTRICT_KVK_KEY: "${DISTRICT_KVK_KEY:-}"
       WISPR_API_KEY: "${WISPR_API_KEY:-}"
@@ -15,6 +18,8 @@ services:
       BHASHINI_USER_ID: "${BHASHINI_USER_ID:-}"
       BHASHINI_API_KEY: "${BHASHINI_API_KEY:-}"
       BHASHINI_PIPELINE_ID: "${BHASHINI_PIPELINE_ID:-}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.5-flash}"
       TWILIO_AUTH_TOKEN: "${TWILIO_AUTH_TOKEN:-}"
       PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-}"
     restart: unless-stopped

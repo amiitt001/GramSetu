@@ -7,7 +7,7 @@ import {syncReports} from './field-storage.js';
 import {stopVoice,setSpeechChannel} from './voice.js';
 const tabs = {
   claim:{name:'Voice assistant',icon:'mic',title:'GramSetu Voice Saathi',local:'ग्रामसेतु आवाज़ सहायक',sub:'Talk naturally in Hindi, Punjabi, Odia, Bangla or Marathi. Advisories, crop health, mandi prices and crop-loss forms by voice.',tags:[['mic','Voice-first assistant'],['lang','5 Indian languages'],['check','Approved KB & officer log']]},
-  simulator:{name:'Call simulator',icon:'phone',title:'Farmer helpline',local:'किसान हेल्पलाइन',sub:'Speak about your crop. Hear what to do next.',tags:[['lang','Hindi & Marathi'],['phonesmall','Basic phone friendly']]},
+  simulator:{name:'Call simulator',icon:'phone',title:'Call simulator',local:'किसान हेल्पलाइन',sub:'Speak about your crop. Hear what to do next.',tags:[['lang','Hindi & Marathi'],['phonesmall','Basic phone friendly']]},
   helper:{name:'WhatsApp chatbot',icon:'chat',title:'WhatsApp simulator',local:'ग्राम सहायता',sub:'Message the GramSetu helpline in Hindi or Marathi.',tags:[['chat','WhatsApp-style demo'],['audio','Flow dictation']]},
   field:{name:'Mobile app',icon:'sprout',title:'Mobile app simulator',local:'खेत की डायरी',sub:'Try the farmer field app on a simulated phone.',tags:[['phonesmall','Offline notebook'],['volume','Spoken guidance']]},
   officer:{name:'District dashboard',icon:'desk',title:'District officer desk',local:'अधिकारी कक्ष',sub:'Follow up on farmer calls and share guidance from the field.',tags:[['pin','Village cases'],['note','Field advisories']]}

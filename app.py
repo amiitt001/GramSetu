@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import asyncio
+from contextlib import asynccontextmanager
 import logging
 import mimetypes
 import os
@@ -19,17 +21,17 @@ try:
 except ImportError:
     pass
 
-from gramsetu.channels.assistant import AssistantService, assistant_offline_cache
-from gramsetu.channels.district import create_district_handler
-from gramsetu.channels.http import read_json_input
-from gramsetu.channels.loss import loss_turn, submit_loss_report
-from gramsetu.channels.mobile import mobile_answer, mobile_report
-from gramsetu.channels.voice import create_phone_webhook
-from gramsetu.channels.whatsapp import create_whatsapp_handler
-from gramsetu.security import RateLimiter
-from gramsetu.services.gemini_rag import gemini_configured
-from gramsetu.services.speech import bhashini_configured, handle_voice, wispr_configured
-from gramsetu.store import ApiError, invalid, open_store
+from backend.channels.assistant import AssistantService, assistant_offline_cache
+from backend.channels.district import create_district_handler
+from backend.channels.http import read_json_input
+from backend.channels.loss import loss_turn, submit_loss_report
+from backend.channels.mobile import mobile_answer, mobile_report
+from backend.channels.voice import create_phone_webhook
+from backend.channels.whatsapp import create_whatsapp_handler
+from backend.security import RateLimiter, client_ip_for_request, is_allowed_origin
+from backend.services.gemini_rag import gemini_configured
+from backend.services.speech import bhashini_configured, check_bhashini_languages, handle_voice, wispr_configured
+from backend.store import ApiError, invalid, open_store
 
 logging.basicConfig(
     level=os.environ.get("LOG_LEVEL", "INFO"),
@@ -149,15 +151,37 @@ def create_app(
     public_limiter = RateLimiter(limit=public_rate_limit, window_seconds=60)
     speech_limiter = RateLimiter(limit=speech_rate_limit, window_seconds=60)
 
-    api = FastAPI(title="GramSetu", docs_url=None, redoc_url=None, openapi_url=None)
+    store.prune_expired()
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        async def _retention_loop() -> None:
+            while True:
+                await asyncio.sleep(3600)
+                store.prune_expired()
+
+        task = asyncio.create_task(_retention_loop())
+        try:
+            yield
+        finally:
+            task.cancel()
+            try:
+                await task
+            except asyncio.CancelledError:
+                pass
+
+    api = FastAPI(title="GramSetu", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 
     @api.middleware("http")
     async def security_headers(request: Request, call_next):
         route = request.url.path
-        client_ip = request.client.host if request.client else "unknown"
+        request_id = secrets.token_hex(6)
+        request.state.request_id = request_id
+        client_ip = client_ip_for_request(request)
         is_webhook = route in ("/phone/incoming", "/api/voice/incoming", "/api/voice/completed", "/api/whatsapp/incoming")
-        if not is_webhook and request.method not in ("GET", "HEAD") and request.headers.get("sec-fetch-site") == "cross-site":
-            return JSONResponse({"error": "Cross-site request denied."}, status_code=403, headers={"X-Content-Type-Options": "nosniff"})
+        if not is_webhook and request.method not in ("GET", "HEAD", "OPTIONS"):
+            if not is_allowed_origin(request.headers, request.headers.get("host") or ""):
+                return JSONResponse({"error": "Cross-origin request denied."}, status_code=403, headers={"X-Content-Type-Options": "nosniff"})
 
         if route.startswith("/api/") and request.method == "POST":
             if SPEECH_ROUTE_RE.match(route) and not route.endswith("/status"):
@@ -209,6 +233,7 @@ def create_app(
                 "ok": True,
                 "runtime": "python-fastapi",
                 "bhashini": bhashini_configured(),
+                "bhashiniLanguages": await check_bhashini_languages(),
                 "wispr": wispr_configured(),
                 "gemini": gemini_configured(),
             },
@@ -242,8 +267,16 @@ def create_app(
 
     @api.post("/api/loss/reports")
     async def loss_reports_route(request: Request):
-        return JSONResponse(submit_loss_report(store, await read_json_input(request, 256 * 1024)), status_code=200)
+        farmer_id, is_new = _resolve_farmer_id(request.cookies)
+        payload = await read_json_input(request, 256 * 1024)
+        if not payload.get("farmerId"):
+            payload["farmerId"] = farmer_id
+        res = JSONResponse(submit_loss_report(store, payload), status_code=200)
+        if is_new:
+            _set_farmer_cookie(res, farmer_id)
+        return res
 
+    @api.post("/api/mobile/assistant/start")
     @api.post("/api/assistant/start")
     async def assistant_start_route(request: Request):
         farmer_id, is_new = _resolve_farmer_id(request.cookies)
@@ -254,10 +287,14 @@ def create_app(
             _set_farmer_cookie(res, farmer_id)
         return res
 
+    @api.post("/api/mobile/assistant/turn")
     @api.post("/api/assistant/turn")
     async def assistant_turn_route(request: Request):
         farmer_id, is_new = _resolve_farmer_id(request.cookies)
-        res = JSONResponse(assistant_service.turn(farmer_id, await read_json_input(request, 256 * 1024)), status_code=200)
+        payload = await read_json_input(request, 256 * 1024)
+        req_id = getattr(request.state, "request_id", secrets.token_hex(6))
+        channel = "mobile" if request.url.path.startswith("/api/mobile/") else "web_rest"
+        res = JSONResponse(await assistant_service.turn(farmer_id, payload, request_id=req_id, channel=channel), status_code=200)
         if is_new:
             _set_farmer_cookie(res, farmer_id)
         return res
@@ -281,20 +318,22 @@ def create_app(
     @api.delete("/api/assistant/profile")
     async def assistant_delete_profile_route(request: Request):
         farmer_id, _ = _resolve_farmer_id(request.cookies)
-        deleted = store.delete_profile(farmer_id)
-        return JSONResponse({"deleted": deleted}, status_code=200)
+        result = store.delete_farmer_data(farmer_id)
+        return JSONResponse(result, status_code=200)
 
+    @api.get("/api/mobile/assistant/offline-cache")
     @api.get("/api/assistant/offline-cache")
     async def assistant_offline_cache_route():
         return JSONResponse(assistant_offline_cache(), status_code=200)
 
     @api.websocket("/api/ws/voice")
     async def voice_websocket(websocket: WebSocket):
+        if not is_allowed_origin(websocket.headers, websocket.headers.get("host") or ""):
+            await websocket.close(code=1008)
+            return
         await websocket.accept()
         farmer_id, _ = _resolve_farmer_id(websocket.cookies)
         try:
-            init = assistant_service.start(farmer_id)
-            await websocket.send_json({"type": "turn", **init})
             while True:
                 msg = await websocket.receive_json()
                 if not isinstance(msg, dict):
@@ -303,7 +342,7 @@ def create_app(
                 if msg.get("action") == "start":
                     await websocket.send_json({"type": "turn", **assistant_service.start(farmer_id, msg)})
                 else:
-                    out = assistant_service.turn(farmer_id, msg)
+                    out = await assistant_service.turn(farmer_id, msg, request_id=secrets.token_hex(6), channel="web_ws")
                     await websocket.send_json({"type": "turn", **out})
         except WebSocketDisconnect:
             pass
@@ -325,7 +364,9 @@ def create_app(
     @api.api_route("/api/{channel}/{task}", methods=["GET", "POST"])
     async def speech_routes(request: Request, channel: str, task: str):
         match = SPEECH_ROUTE_RE.match(request.url.path)
-        if match and (match.group(2) != "wispr" or match.group(1) in ("whatsapp", "loss", "voice")):
+        if channel == "mobile" and task == "status" and request.method == "GET":
+            return JSONResponse({"bhashini": bhashini_configured(), "wispr": wispr_configured(), "assistant": True})
+        if match:
             return await handle_voice(request, match.group(2))
         raise invalid("Unknown API route.", 404)
 

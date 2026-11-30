@@ -1,5 +1,6 @@
 import {icon, esc, $, message} from './ui.js';
 import {listen, speak, stopVoice} from './voice.js';
+import {renderVoiceClaim, leaveVoiceClaim} from './voice-claim.js';
 import {lines} from './dialogue.js';
 import {cropCalendars,fieldPrompts} from './field-advice.js';
 import {villageReadings} from './village-readings.js';
@@ -207,6 +208,20 @@ window.addEventListener('gramsetu-sync',()=>{if(active())paintJournal().catch(()
 window.addEventListener('offline',refreshField);
 window.addEventListener('online',()=>{if(active())refreshDaily();refreshField();});
 function showScreen(name,focus=false) {
+  const assistant = $('#field-assistant');
+  const previous = $('[data-app-screen]:not([hidden])')?.dataset.appScreen;
+  if (previous === 'assistant' && name !== previous) {
+    leaveVoiceClaim();
+    assistant.replaceChildren();
+  }
+  if (name === 'assistant' && previous !== name) {
+    questionVersion++;
+    stopVoice();
+    recording = null;
+    $('#field-mic').disabled = false;
+    $('#field-mic').textContent = 'Speak';
+    void renderVoiceClaim(assistant);
+  }
   for (const screen of document.querySelectorAll('[data-app-screen]')) screen.hidden=screen.dataset.appScreen!==name;
   for (const button of document.querySelectorAll('.phone-nav [data-screen]')) {
     if(button.dataset.screen===name)button.setAttribute('aria-current','page');
@@ -236,7 +251,8 @@ export function renderField() {
           <div class="app-wordmark"><img src="/assets/mark.svg" alt="" width="26" height="26">GramSetu</div>
           <div class="farm-cover"><div><span>${icon('pin',14)} <b id="home-village"></b></span><h2 tabindex="-1">My field</h2><span id="home-crop"></span></div></div>
           <article class="daily-card"><h3>${icon('leaf',17)} Daily field guidance</h3><p id="daily-guidance" aria-live="polite">Loading saved guidance…</p></article>
-          <button class="primary app-cta" data-screen="notebook">${icon('mic',18)} Ask a crop question ${icon('next',17)}</button>
+          <button class="primary app-cta" data-screen="assistant">${icon('mic',18)} Talk to Voice Saathi ${icon('next',17)}</button>
+          <button class="outline app-cta field-notebook-link" data-screen="notebook">${icon('note',18)} Ask a crop question ${icon('next',17)}</button>
           <details class="field-settings"><summary>${icon('settings',17)} Field settings ${icon('down',15)}</summary>
           <div class="helper-options"><label>Language<select id="field-lang"><option value="hi">Hindi · हिंदी</option><option value="mr">Marathi · मराठी</option></select></label>
           <label>Village<select id="field-village">${options(villages())}</select></label></div>
@@ -253,12 +269,13 @@ export function renderField() {
           <div class="composer-actions"><button class="outline" id="field-mic">${icon('mic',16)} Speak</button><button class="primary" id="field-ask">${icon('audio',16)} Hear guidance</button></div>
           <div id="field-answer" aria-live="polite"></div><div class="field-share"><button class="outline" id="field-save">${icon('send',16)} Save & share with officer</button></div>
         </section>
+        <section class="phone-page" data-app-screen="assistant" id="field-assistant" aria-label="Voice Saathi" hidden></section>
         <section class="phone-page" data-app-screen="activity" hidden><h2 tabindex="-1">Saved activity</h2>
           <label>Show<select id="journal-tab"><option value="reports">My reports</option><option value="inbox">Post-call messages</option><option value="updates">Village advisories</option></select></label><div id="journal"></div>
         </section>
       </div>
       <nav class="phone-nav" aria-label="Field app screens">
-        <button data-screen="home">${icon('home',20)}Home</button><button data-screen="notebook">${icon('note',20)}Notebook</button><button data-screen="activity">${icon('book',20)}Activity</button>
+        <button data-screen="home">${icon('home',20)}Home</button><button data-screen="assistant">${icon('mic',20)}Voice Saathi</button><button data-screen="notebook">${icon('note',20)}Notebook</button><button data-screen="activity">${icon('book',20)}Activity</button>
       </nav><div class="phone-chin" aria-hidden="true"><i></i></div>
     </div></div></div></section>`;
   showScreen(view==='inbox'?'activity':'home');

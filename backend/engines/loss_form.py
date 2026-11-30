@@ -104,6 +104,11 @@ LOSS_COPY: dict[str, dict[str, Any]] = {
         "summaryPrefix": "कृपया सुनकर पुष्टि करें। ",
         "smsHeader": "ग्रामसेतु फसल नुकसान पावती",
         "whatsappHeader": "🌾 *ग्रामसेतु फसल नुकसान रिपोर्ट (समीक्षा हेतु तैयार)*",
+        "askWhichChange": "कौन सी जानकारी बदलनी है? जैसे गाँव, रकबा, फसल या तारीख बताइए।",
+        "photoTapHint": 'कृपया नीचे "खेत की फोटो जोड़ें" दबाकर फोटो चुनें, या आगे बढ़ने के लिए "नहीं" बोलें।',
+        "consentAsk": "क्या मैं आपकी यह रिपोर्ट कृषि अधिकारी और कृषि विज्ञान केंद्र को भेज दूँ और आपका डेटा सहेज लूँ? हाँ या नहीं बोलें।",
+        "consentDeclined": "ठीक है, मैंने आपकी रिपोर्ट दर्ज नहीं की है। क्या आप कोई जानकारी बदलना चाहते हैं या इसे रद्द कर दें?",
+        "consentCancel": "ठीक है, फसल नुकसान रिपोर्ट रद्द कर दी गई है और कोई डेटा नहीं सहेजा गया।",
     },
     "pa": {
         "opening": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ। ਦੱਸੋ ਤੁਹਾਡੀ ਕਿਹੜੀ ਫ਼ਸਲ ਨੂੰ ਅਤੇ ਕਿਵੇਂ ਨੁਕਸਾਨ ਹੋਇਆ ਹੈ?",
@@ -115,6 +120,11 @@ LOSS_COPY: dict[str, dict[str, Any]] = {
         "summaryPrefix": "ਕਿਰਪਾ ਕਰਕੇ ਸੁਣ ਕੇ ਪੁਸ਼ਟੀ ਕਰੋ। ",
         "smsHeader": "ਗ੍ਰਾਮਸੇਤੂ ਫ਼ਸਲ ਨੁਕਸਾਨ ਰਸੀਦ",
         "whatsappHeader": "🌾 *ਗ੍ਰਾਮਸੇਤੂ ਫ਼ਸਲ ਨੁਕਸਾਨ ਰਿਪੋਰਟ*",
+        "askWhichChange": "ਕਿਹੜੀ ਜਾਣਕਾਰੀ ਬਦਲਣੀ ਹੈ? ਜਿਵੇਂ ਪਿੰਡ, ਰਕਬਾ, ਫ਼ਸਲ ਜਾਂ ਤਾਰੀਖ ਦੱਸੋ।",
+        "photoTapHint": 'ਕਿਰਪਾ ਕਰਕੇ ਹੇਠਾਂ "ਖੇਤ ਦੀ ਫੋਟੋ ਜੋੜੋ" ਦਬਾ ਕੇ ਫੋਟੋ ਚੁਣੋ, ਜਾਂ ਅੱਗੇ ਵਧਣ ਲਈ "ਨਹੀਂ" ਬੋਲੋ।',
+        "consentAsk": "ਕੀ ਮੈਂ ਤੁਹਾਡੀ ਇਹ ਰਿਪੋਰਟ ਖੇਤੀਬਾੜੀ ਅਧਿਕਾਰੀ ਅਤੇ ਕ੍ਰਿਸ਼ੀ ਵਿਗਿਆਨ ਕੇਂਦਰ ਨੂੰ ਭੇਜ ਦੇਵਾਂ ਅਤੇ ਤੁਹਾਡਾ ਡੇਟਾ ਸੇਵ ਕਰ ਲਵਾਂ? ਹਾਂ ਜਾਂ ਨਹੀਂ ਬੋਲੋ।",
+        "consentDeclined": "ਠੀਕ ਹੈ, ਮੈਂ ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਦਰਜ ਨਹੀਂ ਕੀਤੀ ਹੈ। ਕੀ ਤੁਸੀਂ ਕੋਈ ਜਾਣਕਾਰੀ ਬਦਲਣੀ ਚਾਹੁੰਦੇ ਹੋ ਜਾਂ ਇਸਨੂੰ ਰੱਦ ਕਰ ਦੇਈਏ?",
+        "consentCancel": "ਠੀਕ ਹੈ, ਫ਼ਸਲ ਨੁਕਸਾਨ ਰਿਪੋਰਟ ਰੱਦ ਕਰ ਦਿੱਤੀ ਗਈ ਹੈ ਅਤੇ ਕੋਈ ਡੇਟਾ ਸੇਵ ਨਹੀਂ ਕੀਤਾ ਗਿਆ।",
     },
     "or": {
         "opening": "ନମସ୍କାର। ଆପଣଙ୍କ କେଉଁ ଫସଲର ଏବଂ କିପରି କ୍ଷତି ହୋଇଛି କୁହନ୍ତୁ?",
@@ -126,6 +136,11 @@ LOSS_COPY: dict[str, dict[str, Any]] = {
         "summaryPrefix": "ଦୟାକରି ଶୁଣି ନିଶ୍ଚିତ କରନ୍ତୁ। ",
         "smsHeader": "ଗ୍ରାମସେତୁ ଫସଲ କ୍ଷତି ରସିଦ",
         "whatsappHeader": "🌾 *ଗ୍ରାମସେତୁ ଫସଲ କ୍ଷତି ରିପୋର୍ଟ*",
+        "askWhichChange": "କେଉଁ ତଥ୍ୟ ବଦଳାଇବାର ଅଛି? ଯେମିତି ଗାଁ, ଅଞ୍ଚଳ, ଫସଲ କିମ୍ବା ତାରିଖ କୁହନ୍ତୁ।",
+        "photoTapHint": 'ଦୟାକରି ତଳେ "କ୍ଷେତର ଫଟୋ ଯୋଡ଼ନ୍ତୁ" ଦବାଇ ଫଟୋ ବାଛନ୍ତୁ, କିମ୍ବା ଆଗକୁ ଯିବା ପାଇଁ "ନାହିଁ" କୁହନ୍ତୁ।',
+        "consentAsk": "ମୁଁ ଆପଣଙ୍କ ଏହି ରିପୋର୍ଟ କୃଷି ଅଧିକାରୀ ଏବଂ କୃଷି ବିଜ୍ଞାନ କେନ୍ଦ୍ରକୁ ପଠାଇବି କି ଏବଂ ଆପଣଙ୍କ ତଥ୍ୟ ସଞ୍ଚୟ କରିବି କି? ହଁ କିମ୍ବା ନାହିଁ କୁହନ୍ତୁ।",
+        "consentDeclined": "ଠିକ୍ ଅଛି, ମୁଁ ଆପଣଙ୍କ ରିପୋର୍ଟ ପଞ୍ଜୀକୃତ କରିନାହିଁ। ଆପଣ କୌଣସି ତଥ୍ୟ ବଦଳାଇବାକୁ ଚାହୁଁଛନ୍ତି କିମ୍ବା ଏହାକୁ ବାତିଲ କରିବି?",
+        "consentCancel": "ଠିକ୍ ଅଛି, ଫସଲ କ୍ଷତି ରିପୋର୍ଟ ବାତିଲ କରାଯାଇଛି ଏବଂ କୌଣସି ତଥ୍ୟ ସଞ୍ଚୟ ହୋଇନାହିଁ।",
     },
     "bn": {
         "opening": "নমস্কার। আপনার কোন ফসলের এবং কীভাবে ক্ষতি হয়েছে বলুন?",
@@ -137,6 +152,11 @@ LOSS_COPY: dict[str, dict[str, Any]] = {
         "summaryPrefix": "দয়া করে শুনে নিশ্চিত করুন। ",
         "smsHeader": "গ্রামসেতু ফসল ক্ষতির রসিদ",
         "whatsappHeader": "🌾 *গ্রামসেতু ফসলের ক্ষতির রিপোর্ট*",
+        "askWhichChange": "কোন তথ্যটি পরিবর্তন করতে চান? যেমন গ্রাম, জমি, ফসল বা তারিখ বলুন।",
+        "photoTapHint": 'অনুগ্রহ করে নিচে "জমির ছবি যোগ করুন" চেপে ছবি দিন, অথবা এগিয়ে যেতে "না" বলুন।',
+        "consentAsk": "আমি কি আপনার এই রিপোর্ট কৃষি কর্মকর্তা এবং কৃষি বিজ্ঞান কেন্দ্রে পাঠাব এবং আপনার তথ্য সংরক্ষণ করব? হ্যাঁ বা না বলুন।",
+        "consentDeclined": "ঠিক আছে, আমি আপনার রিপোর্ট জমা করিনি। আপনি কি কোনো তথ্য পরিবর্তন করতে চান নাকি এটি বাতিল করব?",
+        "consentCancel": "ঠিক আছে, ফসলের ক্ষতির রিপোর্ট বাতিল করা হয়েছে এবং কোনো তথ্য সংরক্ষণ করা হয়নি।",
     },
     "mr": {
         "opening": "नमस्कार. तुमच्या कोणत्या पिकाचे आणि कशामुळे नुकसान झाले आहे ते सांगा?",
@@ -148,6 +168,11 @@ LOSS_COPY: dict[str, dict[str, Any]] = {
         "summaryPrefix": "कृपया ऐकून खात्री करा. ",
         "smsHeader": "ग्रामसेतू पीक नुकसान पावती",
         "whatsappHeader": "🌾 *ग्रामसेतू पीक नुकसान अहवाल (तपासणीसाठी तयार)*",
+        "askWhichChange": "कोणती माहिती बदलायची आहे? जसे गाव, क्षेत्र, पीक किंवा तारीख सांगा.",
+        "photoTapHint": 'कृपया खालील "शेताचा फोटो जोडा" बटण दाबून फोटो निवडा, किंवा पुढे जाण्यासाठी "नाही" म्हणा.',
+        "consentAsk": "मी तुमचा हा अहवाल कृषी अधिकारी आणि कृषी विज्ञान केंद्राकडे पाठवू का आणि तुमचा डेटा जतन करू का? हो किंवा नाही बोला.",
+        "consentDeclined": "ठीक आहे, मी तुमचा अहवाल नोंदवला नाही. तुम्हाला काही माहिती बदलायची आहे का की हा अहवाल रद्द करू?",
+        "consentCancel": "ठीक आहे, पीक नुकसान अहवाल रद्द केला आहे आणि कोणताही डेटा जतन केलेला नाही.",
     },
 }
 
@@ -173,47 +198,48 @@ CAUSES = [
 ]
 
 KNOWN_VILLAGES = [
-    ("Songaon", "सोनगाँव", "सोनगाव", re.compile(r"songaon|सोनगा[ँं]?व|सोनगाव", re.I)),
-    ("Khed", "खेड", "खेड", re.compile(r"\bkhed\b|खेड|खेड़", re.I)),
-    ("Pimpalgaon", "पिंपलगाँव", "पिंपळगाव", re.compile(r"pimpalgaon|पिंप[लळ]गा[ँं]?व|पिंपळगाव", re.I)),
-    ("Baramati", "बारामती", "बारामती", re.compile(r"baramati|बारामती", re.I)),
-    ("Rahuri", "राहुरी", "राहुरी", re.compile(r"rahuri|राहुरी", re.I)),
+    ("Songaon", {"hi": "सोनगाँव", "pa": "ਸੋਨਗਾਂਵ", "or": "ସୋନଗାଁ", "bn": "সোনগাঁও", "mr": "सोनगाव"}, re.compile(r"songaon|सोनगा[ँं]?व|सोनगाव|ਸੋਨਗਾਂਵ|ସୋନଗାଁ|সোনগাঁও", re.I)),
+    ("Khed", {"hi": "खेड", "pa": "ਖੇੜ", "or": "ଖେଡ଼", "bn": "খেড়", "mr": "खेड"}, re.compile(r"\bkhed\b|खेड|खेड़|ਖੇੜ|ଖେଡ଼|খেড়", re.I)),
+    ("Pimpalgaon", {"hi": "पिंपलगाँव", "pa": "ਪਿੰਪਲਗਾਂਵ", "or": "ପିମ୍ପଲଗାଁ", "bn": "পিম্পলগাঁও", "mr": "पिंपळगाव"}, re.compile(r"pimpalgaon|पिंप[लळ]गा[ँं]?व|पिंपळगाव|ਪਿੰਪਲਗਾਂਵ|ପିମ୍ପଲଗାଁ|পিম্পলগাঁও", re.I)),
+    ("Baramati", {"hi": "बारामती", "pa": "ਬਾਰਾਮਤੀ", "or": "ବାରାମତୀ", "bn": "বারামতী", "mr": "बारामती"}, re.compile(r"baramati|बारामती|ਬਾਰਾਮਤੀ|ବାରାମତୀ|বারামতী", re.I)),
+    ("Rahuri", {"hi": "राहुरी", "pa": "ਰਾਹੁਰੀ", "or": "ରାହୁରୀ", "bn": "রাহুরী", "mr": "राहुरी"}, re.compile(r"rahuri|राहुरी|ਰਾਹੁਰੀ|ରାହୁରୀ|রাহুরী", re.I)),
 ]
 
 NUMBER_WORDS = {
-    "एक": "1", "ek": "1", "one": "1",
-    "दो": "2", "दोन": "2", "do": "2", "don": "2", "two": "2",
-    "तीन": "3", "teen": "3", "tin": "3", "three": "3",
-    "चार": "4", "char": "4", "chaar": "4", "four": "4",
-    "पाँच": "5", "पांच": "5", "पाच": "5", "panch": "5", "paach": "5", "five": "5",
-    "छह": "6", "सहा": "6", "chhah": "6", "saha": "6", "six": "6",
-    "सात": "7", "saat": "7", "seven": "7",
-    "आठ": "8", "aath": "8", "eight": "8",
-    "नौ": "9", "नऊ": "9", "nau": "9", "nine": "9",
-    "दस": "10", "दहा": "10", "das": "10", "daha": "10", "ten": "10",
-    "आधा": "0.5", "अर्धा": "0.5", "aadha": "0.5", "ardha": "0.5", "half": "0.5",
-    "डेढ़": "1.5", "दीड": "1.5", "dedh": "1.5", "deed": "1.5",
-    "ढाई": "2.5", "अडीच": "2.5", "dhai": "2.5", "adich": "2.5",
+    "एक": "1", "ਇੱਕ": "1", "ਇਕ": "1", "ଏକ": "1", "এক": "1", "ek": "1", "ik": "1", "one": "1",
+    "दो": "2", "दोन": "2", "ਦੋ": "2", "ଦୁଇ": "2", "দুই": "2", "দুটি": "2", "do": "2", "don": "2", "dui": "2", "two": "2",
+    "तीन": "3", "ਤਿੰਨ": "3", "ତିନି": "3", "তিন": "3", "তিনটি": "3", "teen": "3", "tin": "3", "tini": "3", "three": "3",
+    "चार": "4", "ਚਾਰ": "4", "ଚାରି": "4", "চার": "4", "char": "4", "chaar": "4", "chari": "4", "four": "4",
+    "पाँच": "5", "पांच": "5", "पाच": "5", "ਪੰਜ": "5", "ପାଞ୍ଚ": "5", "পাঁচ": "5", "panch": "5", "paach": "5", "panj": "5", "five": "5",
+    "छह": "6", "सहा": "6", "ਛੇ": "6", "ଛଅ": "6", "ছয়": "6", "chhah": "6", "saha": "6", "chhe": "6", "six": "6",
+    "सात": "7", "ਸੱਤ": "7", "ସାତ": "7", "সাত": "7", "saat": "7", "sat": "7", "seven": "7",
+    "आठ": "8", "ਅੱਠ": "8", "ଆଠ": "8", "আট": "8", "aath": "8", "ath": "8", "eight": "8",
+    "नौ": "9", "नऊ": "9", "ਨੌਂ": "9", "ନଅ": "9", "নয়": "9", "nau": "9", "nine": "9",
+    "दस": "10", "दहा": "10", "ਦਸ": "10", "ଦଶ": "10", "দশ": "10", "das": "10", "daha": "10", "ten": "10",
+    "आधा": "0.5", "अर्धा": "0.5", "ਅੱਧਾ": "0.5", "ଅଧା": "0.5", "আধা": "0.5", "অর্ধেক": "0.5", "aadha": "0.5", "ardha": "0.5", "half": "0.5",
+    "डेढ़": "1.5", "दीड": "1.5", "ਡੇਢ": "1.5", "ଦେଢ଼": "1.5", "দেড়": "1.5", "dedh": "1.5", "deed": "1.5",
+    "ढाई": "2.5", "अडीच": "2.5", "ਢਾਈ": "2.5", "ଅଢ଼େଇ": "2.5", "আড়াই": "2.5", "dhai": "2.5", "adich": "2.5",
 }
 
-DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+NATIVE_DIGITS = str.maketrans("०१२३४५६७८९੦੧੨੩੪੫੬੭੮੯୦୧୨୩୪୫୬୭୮୯০১২৩৪৫৬৭৮৯", "0123456789" * 4)
+DEVANAGARI_DIGITS = NATIVE_DIGITS
 
 AFFIRMATIVE_RE = re.compile(
-    r"^(?:हाँ|हां|हा|होय?|जी(?:\s*हाँ)?|सब\s*(?:सही|ठीक)(?:\s*है)?|सगळ[ंे]\s*बरोबर(?:\s*आहे)?|सही(?:\s*है)?|ठीक(?:\s*है)?|बरोबर(?:\s*आहे)?|ਹਾਂ|ਸਹੀ|ਹੋ|ହଁ|ଠିକ|হ্যাঁ|ঠিক|yes|yeah|yep|correct|confirm|submit|send|ok|okay|haan|han|ho|hoy|barobar|sahi|sab\s*sahi)(?:$|[\s,.।!])",
+    r"^(?:हाँ|हां|हा|होय?|जी(?:\s*हाँ)?|सब\s*(?:सही|ठीक)(?:\s*है)?|सगळ[ंे]\s*बरोबर(?:\s*आहे)?|सही(?:\s*है)?|ठीक(?:\s*है)?|बरोबर(?:\s*आहे)?|ਹਾਂ|ਸਭ\s*ਸਹੀ(?:\s*ਹੈ)?|ਸਹੀ(?:\s*ਹੈ)?|ਠੀਕ(?:\s*ਹੈ)?|ਹੋ|ହଁ|ସବୁ\s*ଠିକ୍(?:\s*ଅଛି)?|ଠିକ୍(?:\s*ଅଛି)?|ଠିକ|হ্যাঁ|সব\s*ঠিক(?:\s*আছে)?|ঠিক(?:\s*আছে)?|ঠিক|yes|yeah|yep|correct|confirm|submit|send|ok|okay|haan|han|ho|hoy|barobar|sahi|sab\s*sahi)(?:$|[\s,.।!])",
     re.I,
 )
 NEGATIVE_RE = re.compile(
-    r"^(?:नहीं|नही|नाही|नको|मत|छोड़ो|आगे\s*बढ़[ोंो]|पुढे\s*जा|ਨਹੀਂ|ਨਾ|ନାହିଁ|ନା|না|skip|no|nope|none|nahi|nako|na|photo nahi|फोटो नहीं|फोटो नाही)(?:$|[\s,.।!])",
+    r"^(?:नहीं|नही|नाही|नको|मत|छोड़ो|आगे\s*बढ़[ोंो]|पुढे\s*जा|ਨਹੀਂ|ਨਾ|ਛੱਡੋ|ਅੱਗੇ\s*ਵਧੋ|ਫੋਟੋ\s*ਨਹੀਂ(?:\s*ਹੈ)?|ନାହିଁ|ନା|ଛାଡ଼ନ୍ତୁ|ଆଗକୁ\s*ଯାଆନ୍ତୁ|ଫଟୋ\s*ନାହିଁ|না|ছবি\s*নেই|ছবি\s*না|এগিয়ে\s*যান|skip|no(?:\s*photo)?|nope|none|nahi|nako|na|photo nahi|फोटो नहीं(?:\s*है)?|फोटो नाही)(?:$|[\s,.।!])",
     re.I,
 )
 
 NUM_WORD_PATTERN = "|".join(re.escape(k) for k in NUMBER_WORDS)
 AREA_RE = re.compile(
-    rf"(\d+(?:\.\d+)?|{NUM_WORD_PATTERN})\s*(acres?|acre|hectares?|hectare|bigha|guntha|एक[डड़]|एकर|हेक्टेयर|हेक्टर|बीघा|गुंठा|ਏਕੜ|ଏକର|একর|ekad|ekar|hektar|bigha|guntha)",
+    rf"(\d+(?:\.\d+)?|{NUM_WORD_PATTERN})\s*(acres?|acre|hectares?|hectare|bigha|guntha|एक[डड़]|एकर|हेक्टेयर|हेक्टर|बीघा|गुंठा|ਏਕੜ|ਹੈਕਟੇਅਰ|ਬਿੱਘੇ|ਗੁੰਠਾ|ଏକର|ହେକ୍ଟର|ବିଘା|ଗୁଣ୍ଠ|একর|হেক্টর|বিঘা|গুণ্ঠা|ekad|ekar|hektar|bigha|guntha)",
     re.I,
 )
 AREA_ONLY_RE = re.compile(
-    r"^(\d+(?:\.\d+)?|एक|दो|तीन|चार|पाँच|पांच|दोन|ek|do|don|teen)\s*(?:कर\s*दो|करा|है|आहे)?$",
+    rf"^(\d+(?:\.\d+)?|{NUM_WORD_PATTERN})\s*(?:कर\s*दो|करा|है|आहे|ਕਰ\s*ਦਿਓ|ਕਰੋ|ਹੈ|କରି\s*ଦିଅନ୍ତୁ|କରନ୍ତୁ|ଅଛି|করে\s*দিন|করুন|আছে)?$",
     re.I,
 )
 
@@ -223,16 +249,26 @@ def _format_date_iso(offset_days: int = 0, now: datetime | None = None) -> str:
     return dt.strftime("%Y-%m-%d")
 
 
-def _format_date_display(iso: str) -> str:
+_MONTH_NAMES: dict[str, tuple[str, ...]] = {
+    "hi": ("जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्तूबर", "नवंबर", "दिसंबर"),
+    "pa": ("ਜਨਵਰੀ", "ਫ਼ਰਵਰੀ", "ਮਾਰਚ", "ਅਪ੍ਰੈਲ", "ਮਈ", "ਜੂਨ", "ਜੁਲਾਈ", "ਅਗਸਤ", "ਸਤੰਬਰ", "ਅਕਤੂਬਰ", "ਨਵੰਬਰ", "ਦਸੰਬਰ"),
+    "or": ("ଜାନୁଆରୀ", "ଫେବୃଆରୀ", "ମାର୍ଚ୍ଚ", "ଅପ୍ରେଲ", "ମଇ", "ଜୁନ", "ଜୁଲାଇ", "ଅଗଷ୍ଟ", "ସେପ୍ଟେମ୍ବର", "ଅକ୍ଟୋବର", "ନଭେମ୍ବର", "ଡିସେମ୍ବର"),
+    "bn": ("জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"),
+    "mr": ("जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे", "जून", "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर"),
+}
+
+
+def _format_date_display(iso: str, lang: str = "hi") -> str:
     try:
         dt = datetime.strptime(iso, "%Y-%m-%d")
-        return dt.strftime("%d %b %Y")
+        months = _MONTH_NAMES.get(lang, _MONTH_NAMES["hi"])
+        return f"{dt.day} {months[dt.month - 1]} {dt.year}"
     except ValueError:
         return iso
 
 
 def _extract_area(text: str) -> dict[str, str] | None:
-    normalized = text.translate(DEVANAGARI_DIGITS)
+    normalized = text.translate(NATIVE_DIGITS)
     m = AREA_RE.search(normalized)
     if not m:
         return None
@@ -240,30 +276,64 @@ def _extract_area(text: str) -> dict[str, str] | None:
     num = NUMBER_WORDS.get(raw_num, raw_num)
     unit_raw = m.group(2).lower()
     unit = {"hi": "एकड़", "pa": "ਏਕੜ", "or": "ଏକର", "bn": "একর", "mr": "एकर", "en": "acre"}
-    if re.search(r"hect|हेक्ट", unit_raw):
+    if re.search(r"hect|हेक्ट|ਹੈਕਟ|ହେକ୍ଟ|হেক্ট", unit_raw):
         unit = {"hi": "हेक्टेयर", "pa": "ਹੈਕਟੇਅਰ", "or": "ହେକ୍ଟର", "bn": "হেক্টর", "mr": "हेक्टर", "en": "hectare"}
-    elif re.search(r"bigha|बीघा", unit_raw):
+    elif re.search(r"bigha|बीघा|ਬਿੱਘ|ବିଘା|বিঘা", unit_raw):
         unit = {"hi": "बीघा", "pa": "ਬਿੱਘੇ", "or": "ବିଘା", "bn": "বিঘা", "mr": "बीघा", "en": "bigha"}
-    elif re.search(r"guntha|गुंठा", unit_raw):
+    elif re.search(r"guntha|गुंठा|ਗੁੰਠਾ|ଗୁଣ୍ଠ|গুণ্ঠা", unit_raw):
         unit = {"hi": "गुंठा", "pa": "ਗੁੰਠਾ", "or": "ଗୁଣ୍ଠ", "bn": "গুণ্ঠা", "mr": "गुंठा", "en": "guntha"}
     return {"value": f"{num} {unit['en']}", **{k: f"{num} {v}" for k, v in unit.items() if k != "en"}}
 
 
 def _extract_loss_date(text: str, now: datetime | None = None) -> dict[str, str] | None:
-    normalized = text.translate(DEVANAGARI_DIGITS)
-    if re.search(r"\b(?:yesterday|kal|kaal)\b|कल(?:\s|$|की|के|को)|काल(?:च्या|पासून|\s|$)", normalized, re.I):
+    normalized = text.translate(NATIVE_DIGITS)
+    if re.search(
+        r"\b(?:yesterday|kal|kaal)\b|कल(?:\s|$|की|के|को)|काल(?:च्या|पासून|\s|$)|ਕੱਲ੍ਹ?(?:(?:\s|$)|ਦੇ|ਦੀ|ਨੂੰ|ਤੋਂ)|(?:ଗତ)?କାଲି(?:ର|ଠାରୁ|\s|$)|(?:গত)?কাল(?:ের|কে|থেকে|\s|$)",
+        normalized,
+        re.I,
+    ):
         iso = _format_date_iso(-1, now)
-        disp = _format_date_display(iso)
-        return {"value": iso, "hi": f"कल ({disp})", "mr": f"काल ({disp})"}
-    if re.search(r"\b(?:today|aaj)\b|आज(?:\s|$|की|के|को|पासून)", normalized, re.I):
+        return {
+            "value": iso,
+            "hi": f"कल ({_format_date_display(iso, 'hi')})",
+            "pa": f"ਕੱਲ੍ਹ ({_format_date_display(iso, 'pa')})",
+            "or": f"କାଲି ({_format_date_display(iso, 'or')})",
+            "bn": f"গতকাল ({_format_date_display(iso, 'bn')})",
+            "mr": f"काल ({_format_date_display(iso, 'mr')})",
+        }
+    if re.search(
+        r"\b(?:today|aaj)\b|आज(?:\s|$|की|के|को|पासून)|ਅੱਜ(?:\s|$|ਦੇ|ਦੀ|ਤੋਂ)|ଆଜି(?:\s|$|ର|ଠାରୁ)|আজ(?:কে|কের|\s|$)",
+        normalized,
+        re.I,
+    ):
         iso = _format_date_iso(0, now)
-        disp = _format_date_display(iso)
-        return {"value": iso, "hi": f"आज ({disp})", "mr": f"आज ({disp})"}
-    if re.search(r"\b(?:day before yesterday|parso)\b|परसों|परवा", normalized, re.I):
+        return {
+            "value": iso,
+            "hi": f"आज ({_format_date_display(iso, 'hi')})",
+            "pa": f"ਅੱਜ ({_format_date_display(iso, 'pa')})",
+            "or": f"ଆଜି ({_format_date_display(iso, 'or')})",
+            "bn": f"আজ ({_format_date_display(iso, 'bn')})",
+            "mr": f"आज ({_format_date_display(iso, 'mr')})",
+        }
+    if re.search(
+        r"\b(?:day before yesterday|parso)\b|परसों|परवा|ਪਰਸੋਂ|ପହରଦିନ|ପରଦିନ|(?:গত)?পরশু",
+        normalized,
+        re.I,
+    ):
         iso = _format_date_iso(-2, now)
-        disp = _format_date_display(iso)
-        return {"value": iso, "hi": f"परसों ({disp})", "mr": f"परवा ({disp})"}
-    ago = re.search(r"(\d+|दो|तीन|चार|पाँच|पांच|दोन)\s*(?:days?\s*ago|दिन\s*पहले|दिवसांपूर्वी|din\s*pehle)", normalized, re.I)
+        return {
+            "value": iso,
+            "hi": f"परसों ({_format_date_display(iso, 'hi')})",
+            "pa": f"ਪਰਸੋਂ ({_format_date_display(iso, 'pa')})",
+            "or": f"ପରଦିନ ({_format_date_display(iso, 'or')})",
+            "bn": f"পরশু ({_format_date_display(iso, 'bn')})",
+            "mr": f"परवा ({_format_date_display(iso, 'mr')})",
+        }
+    ago = re.search(
+        rf"(\d+|{NUM_WORD_PATTERN})\s*(?:days?\s*ago|दिन\s*पहले|दिवसांपूर्वी|din\s*pehle|ਦਿਨ\s*ਪਹਿਲਾਂ|ଦିନ\s*ତଳେ|ଦିନ\s*ଆଗରୁ|দিন\s*আগে)",
+        normalized,
+        re.I,
+    )
     if ago:
         raw_n = NUMBER_WORDS.get(ago.group(1).lower(), ago.group(1))
         try:
@@ -272,40 +342,57 @@ def _extract_loss_date(text: str, now: datetime | None = None) -> dict[str, str]
             n = -1
         if 0 <= n <= 60:
             iso = _format_date_iso(-n, now)
-            disp = _format_date_display(iso)
-            return {"value": iso, "hi": f"{n} दिन पहले ({disp})", "mr": f"{n} दिवसांपूर्वी ({disp})"}
+            return {
+                "value": iso,
+                "hi": f"{n} दिन पहले ({_format_date_display(iso, 'hi')})",
+                "pa": f"{n} ਦਿਨ ਪਹਿਲਾਂ ({_format_date_display(iso, 'pa')})",
+                "or": f"{n} ଦିନ ତଳେ ({_format_date_display(iso, 'or')})",
+                "bn": f"{n} দিন আগে ({_format_date_display(iso, 'bn')})",
+                "mr": f"{n} दिवसांपूर्वी ({_format_date_display(iso, 'mr')})",
+            }
     explicit = re.search(r"\b(\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?|\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)\b", normalized, re.I)
     if explicit:
         label = explicit.group(1)
-        return {"value": label, "hi": label, "mr": label}
+        return {"value": label, "hi": label, "pa": label, "or": label, "bn": label, "mr": label}
     return None
 
 
 def _extract_village(text: str, current_stage: str = "") -> dict[str, str] | None:
-    for canonical, hi, mr, pattern in KNOWN_VILLAGES:
+    for canonical, labels, pattern in KNOWN_VILLAGES:
         if pattern.search(text):
-            return {"value": canonical, "hi": hi, "mr": mr}
+            return {"value": canonical, **labels}
 
-    place_token = r"[A-Za-z\u0900-\u097F]"
+    place_token = r"[A-Za-z\u0900-\u097F\u0A00-\u0A7F\u0B00-\u0B7F\u0980-\u09FF]"
+    place_seq = r"[A-Za-z\u0900-\u097F\u0A00-\u0A7F\u0B00-\u0B7F\u0980-\u09FF\s-]"
     after_label = re.search(
-        rf"(?:गा[ँं]व|गाव|village|gram)\s+(?:का\s+नाम\s+|चे\s+नाव\s+|is\s+|to\s+)?({place_token}{{2,35}})",
+        rf"(?:गा[ँं]व|गाव|ਪਿੰਡ|ଗାଁ|ଗ୍ରାମ|গ্রাম|village|gram)\s+(?:का\s+नाम\s+|चे\s+नाव\s+|ਦਾ\s+ਨਾਮ\s+|ର\s+ନାମ\s+|এর\s+নাম\s+|is\s+|to\s+)?({place_token}{{2,35}})",
         text,
         re.I,
     )
-    if after_label and not re.match(r"^(?:कर|करा|है|आहे|नाम|नाव|का|चा)$", after_label.group(1), re.I):
+    if after_label and not re.match(r"^(?:कर|करा|है|आहे|नाम|नाव|का|चा|ਕਰ|ਕਰੋ|ਹੈ|ਨਾਮ|ਦਾ|କର|କରନ୍ତୁ|ଅଛି|ନାମ|ର|কর|করুন|আছে|নাম|এর)$", after_label.group(1), re.I):
         name = after_label.group(1).strip()
-        return {"value": name, "hi": name, "mr": name}
+        return {"value": name, "hi": name, "pa": name, "or": name, "bn": name, "mr": name}
 
-    before_label = re.search(rf"({place_token}{{2,35}})\s+(?:गा[ँं]व|गावा?त|village)", text, re.I)
-    if before_label and not re.match(r"^(?:मेरे|माझ्या|हमारे|आमच्या|किस|कोणत्या|your|my|the)$", before_label.group(1), re.I):
+    before_label = re.search(rf"({place_token}{{2,35}})\s+(?:गा[ँं]व|गावा?त|ਪਿੰਡ|ଗାଁ(?:ରେ)?|গ্রাম(?:ে)?|village)", text, re.I)
+    if before_label and not re.match(r"^(?:मेरे|माझ्या|हमारे|आमच्या|किस|कोणत्या|ਮੇਰੇ|ਸਾਡੇ|ਕਿਹੜੇ|ମୋ|ଆମ|କେଉଁ|আমার|আমাদের|কোন|your|my|the)$", before_label.group(1), re.I):
         name = before_label.group(1).strip()
-        return {"value": name, "hi": name, "mr": name}
+        return {"value": name, "hi": name, "pa": name, "or": name, "bn": name, "mr": name}
 
     if current_stage == "village":
-        cleaned = re.sub(r"^(?:मेरा\s+गा[ँं]व|माझे\s+गाव|my\s+village\s+is)\s+", "", text, flags=re.I)
-        cleaned = re.sub(r"\s+(?:है|आहे|कर\s*दो|करा)$", "", cleaned, flags=re.I).strip()
-        if re.match(rf"^{place_token}[A-Za-z\u0900-\u097F\s-]{{1,40}}$", cleaned) and len(cleaned.split()) <= 3:
-            return {"value": cleaned, "hi": cleaned, "mr": cleaned}
+        cleaned = re.sub(
+            r"^(?:मेरा\s+गा[ँं]व|माझे\s+गाव|ਮੇਰਾ\s+ਪਿੰਡ|ਮੋ\s+ଗାଁ|ଆମ\s+ଗାଁ|ମୋର\s+ଗାଁ|আমার\s+গ্রাম|my\s+village\s+is)\s+",
+            "",
+            text,
+            flags=re.I,
+        )
+        cleaned = re.sub(
+            r"\s+(?:है|आहे|कर\s*दो|करा|ਹੈ|ਕਰ\s*ਦਿਓ|ਕਰੋ|ଅଟେ|ଅଛି|କରି\s*ଦିଅନ୍ତୁ|ଆছে|আছে|করে\s*দিন|করুন)$",
+            "",
+            cleaned,
+            flags=re.I,
+        ).strip()
+        if re.match(rf"^{place_token}{place_seq}{{1,40}}$", cleaned) and len(cleaned.split()) <= 3:
+            return {"value": cleaned, "hi": cleaned, "pa": cleaned, "or": cleaned, "bn": cleaned, "mr": cleaned}
     return None
 
 
@@ -333,10 +420,17 @@ def extract_loss_slots(text: str, lang: str = "hi", current_field: str = "", now
     if area:
         slots["area"] = area
     elif current_field == "area":
-        m = AREA_ONLY_RE.match(raw.translate(DEVANAGARI_DIGITS))
+        m = AREA_ONLY_RE.match(raw.translate(NATIVE_DIGITS))
         if m:
             n = NUMBER_WORDS.get(m.group(1).lower(), m.group(1))
-            slots["area"] = {"value": f"{n} acre", "hi": f"{n} एकड़", "mr": f"{n} एकर"}
+            slots["area"] = {
+                "value": f"{n} acre",
+                "hi": f"{n} एकड़",
+                "pa": f"{n} ਏਕੜ",
+                "or": f"{n} ଏକର",
+                "bn": f"{n} একর",
+                "mr": f"{n} एकर",
+            }
 
     loss_date = _extract_loss_date(raw, now)
     if loss_date:
@@ -395,15 +489,15 @@ def create_loss_session(lang: str = "hi") -> dict[str, Any]:
 
 
 def _wants_correction_field(text: str) -> str:
-    if re.search(r"गा[ँं]व|गाव|village", text, re.I):
+    if re.search(r"गा[ँं]व|गाव|ਪਿੰਡ|ଗାଁ|ଗ୍ରାମ|গ্রাম|village", text, re.I):
         return "village"
-    if re.search(r"फसल|पीक|crop", text, re.I):
+    if re.search(r"फसल|पीक|ਫ਼ਸਲ|ଫସଲ|ফসল|crop", text, re.I):
         return "crop"
-    if re.search(r"कारण|वजह|cause|reason", text, re.I):
+    if re.search(r"कारण|वजह|ਕਾਰਨ|କାରଣ|কারণ|cause|reason", text, re.I):
         return "cause"
-    if re.search(r"एक[डड़]|एकर|रकबा|क्षेत्र|area|acre|hect", text, re.I):
+    if re.search(r"एक[डड़]|एकर|रकबा|क्षेत्र|ਏਕੜ|ਰਕਬਾ|ଏକର|ଅଞ୍ଚଳ|একর|জমি|area|acre|hect", text, re.I):
         return "area"
-    if re.search(r"तारीख|कब|date|when", text, re.I):
+    if re.search(r"तारीख|कब|ਤਾਰੀਖ|ਕਦੋਂ|ତାରିଖ|କେବେ|তারিখ|কবে|date|when", text, re.I):
         return "lossDate"
     return ""
 
@@ -425,7 +519,7 @@ def advance_loss_session(
         "fields": dict(previous.get("fields") or {}),
         "lastUpdatedFields": [],
     }
-    if s.get("stage") == "done":
+    if s.get("stage") in ("done", "cancelled"):
         return s
 
     text = str(spoken_input or "").strip()
@@ -433,9 +527,58 @@ def advance_loss_session(
         s["fields"]["photo"] = {"value": "attached", "dataUrl": photo_data}
         s["lastUpdatedFields"].append("photo")
 
-    if s.get("stage") == "confirm":
+    if s.get("stage") == "consent_declined":
+        if re.search(r"रद्द|ਰੱਦ|ਕੈਂਸਲ|ବାତିଲ|বাতিল|cancel", text, re.I) or NEGATIVE_RE.match(text):
+            return {
+                **s,
+                "stage": "cancelled",
+                "askingField": "",
+                "retries": 0,
+                "readyToSubmit": False,
+                "shareConsent": False,
+                "prompt": copy["consentCancel"],
+                "hint": "",
+            }
+        target = _wants_correction_field(text)
+        extracted = extract_loss_slots(text, active_lang, target, now)
+        if extracted:
+            s["fields"].update(extracted)
+            s["lastUpdatedFields"] = list(dict.fromkeys([*s["lastUpdatedFields"], *extracted.keys()]))
+            summary = build_loss_summary(s["fields"], active_lang)
+            return {
+                **s,
+                "stage": "confirm",
+                "askingField": "confirm",
+                "retries": 0,
+                "summary": summary,
+                "prompt": copy["correctionAck"] + copy["summaryPrefix"] + summary + " " + copy["confirmAsk"],
+                "hint": "",
+            }
+        if target:
+            defn = next(f for f in LOSS_FORM_SCHEMA["fields"] if f["key"] == target)
+            return {
+                **s,
+                "stage": "collecting",
+                "askingField": target,
+                "retries": 0,
+                "prompt": defn["prompt"][active_lang],
+                "hint": "",
+            }
+        if re.search(r"बदल|बदला|ਬਦਲ|ବଦଳ|পরিবর্তন|change", text, re.I) or AFFIRMATIVE_RE.match(text):
+            return {
+                **s,
+                "stage": "confirm",
+                "askingField": "confirm",
+                "retries": 0,
+                "prompt": copy["askWhichChange"],
+                "hint": "",
+            }
+        return {**s, "retries": s.get("retries", 0) + 1, "prompt": copy["retry"] + " " + copy["consentDeclined"]}
+
+    if s.get("stage") == "consent":
         if AFFIRMATIVE_RE.match(text) and not extract_loss_slots(text, active_lang, "", now):
             summary = build_loss_summary(s["fields"], active_lang)
+            consent_at = (now or datetime.now(IST)).astimezone(IST).isoformat()
             return {
                 **s,
                 "stage": "done",
@@ -443,7 +586,52 @@ def advance_loss_session(
                 "retries": 0,
                 "summary": summary,
                 "readyToSubmit": True,
+                "shareConsent": True,
+                "consentAt": consent_at,
+                "consentPurpose": "crop_loss_officer_kvk_review",
                 "prompt": copy["saved"],
+                "hint": "",
+            }
+        if NEGATIVE_RE.match(text) or re.search(r"रद्द|ਰੱਦ|ਕੈਂਸਲ|ବାତିଲ|বাতিল|cancel", text, re.I):
+            return {
+                **s,
+                "stage": "consent_declined",
+                "askingField": "consent_declined",
+                "retries": 0,
+                "readyToSubmit": False,
+                "shareConsent": False,
+                "prompt": copy["consentDeclined"],
+                "hint": "",
+            }
+        target = _wants_correction_field(text)
+        extracted = extract_loss_slots(text, active_lang, target, now)
+        if extracted:
+            s["fields"].update(extracted)
+            s["lastUpdatedFields"] = list(dict.fromkeys([*s["lastUpdatedFields"], *extracted.keys()]))
+            summary = build_loss_summary(s["fields"], active_lang)
+            return {
+                **s,
+                "stage": "confirm",
+                "askingField": "confirm",
+                "retries": 0,
+                "summary": summary,
+                "prompt": copy["correctionAck"] + copy["summaryPrefix"] + summary + " " + copy["confirmAsk"],
+                "hint": "",
+            }
+        return {**s, "retries": s.get("retries", 0) + 1, "prompt": copy["retry"] + " " + copy["consentAsk"]}
+
+    if s.get("stage") == "confirm":
+        if AFFIRMATIVE_RE.match(text) and not extract_loss_slots(text, active_lang, "", now):
+            summary = build_loss_summary(s["fields"], active_lang)
+            return {
+                **s,
+                "stage": "consent",
+                "askingField": "consent",
+                "retries": 0,
+                "summary": summary,
+                "readyToSubmit": False,
+                "shareConsent": False,
+                "prompt": copy["consentAsk"],
                 "hint": "",
             }
         target = _wants_correction_field(text)
@@ -472,29 +660,20 @@ def advance_loss_session(
                 "hint": "",
             }
         if NEGATIVE_RE.match(text):
-            ask_which = (
-                "कोणती माहिती बदलायची आहे? जसे गाव, क्षेत्र, पीक किंवा तारीख सांगा."
-                if active_lang == "mr"
-                else "कौन सी जानकारी बदलनी है? जैसे गाँव, रकबा, फसल या तारीख बताइए।"
-            )
-            return {**s, "retries": 0, "prompt": ask_which, "hint": ""}
+            return {**s, "retries": 0, "prompt": copy["askWhichChange"], "hint": ""}
         return {**s, "retries": s.get("retries", 0) + 1, "prompt": copy["retry"] + " " + copy["confirmAsk"]}
 
     handled_photo = False
     if s.get("askingField") == "photo" and not photo_data:
-        if NEGATIVE_RE.match(text) or re.search(r"आगे|पुढे|next|skip|without", text, re.I):
+        if NEGATIVE_RE.match(text) or re.search(r"आगे|पुढे|ਅੱਗੇ|ਛੱਡੋ|ଆଗକୁ|ଛାଡ଼|এগিয়ে|বাদ|next|skip|without", text, re.I):
             s["fields"]["photo"] = {"value": "skipped"}
             s["lastUpdatedFields"].append("photo")
             handled_photo = True
-        elif AFFIRMATIVE_RE.match(text) or re.search(r"फोटो\s*(?:है|आहे|जोड़)", text, re.I):
+        elif AFFIRMATIVE_RE.match(text) or re.search(r"फोटो\s*(?:है|आहे|जोड़)|ਫੋਟੋ\s*(?:ਹੈ|ਜੋੜ)|ଫଟୋ\s*(?:ଅଛି|ଯୋଡ଼)|ছবি\s*(?:আছে|যোগ)", text, re.I):
             return {
                 **s,
                 "retries": 0,
-                "prompt": (
-                    'कृपया खालील "शेताचा फोटो जोडा" बटण दाबून फोटो निवडा, किंवा पुढे जाण्यासाठी "नाही" म्हणा.'
-                    if active_lang == "mr"
-                    else 'कृपया नीचे "खेत की फोटो जोड़ें" दबाकर फोटो चुनें, या आगे बढ़ने के लिए "नहीं" बोलें।'
-                ),
+                "prompt": copy["photoTapHint"],
                 "hint": "",
             }
 
