@@ -140,7 +140,7 @@ async def grounded_reply(
         else:
             coro = asyncio.to_thread(client.models.generate_content, model=model, contents=prompt)
         resp = await asyncio.wait_for(coro, timeout=timeout)
-        text = sanitize_for_tts(getattr(resp, "text", "") or "")
+        text = sanitize_for_tts(getattr(resp, "text", "") or "", lang=lang)
         if not text:
             return deterministic_kb_fallback(query, lang=lang, crop=crop, location=location)
         return {"tool": "gemini_kb_rag", "spoken": text, "kbVerified": True}

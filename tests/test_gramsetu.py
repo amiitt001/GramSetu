@@ -6,7 +6,6 @@ import hashlib
 import hmac
 import json
 import os
-import re
 import struct
 import tempfile
 import time
@@ -51,6 +50,20 @@ def twilio_signature(base_url: str, route: str, body: dict[str, str], token: str
 
 class GramSetuPythonTests(unittest.TestCase):
     def setUp(self) -> None:
+        env_patch = patch.dict(
+            os.environ,
+            {
+                "BHASHINI_INFERENCE_API_KEY": "",
+                "BHASHINI_USER_ID": "",
+                "BHASHINI_API_KEY": "",
+                "BHASHINI_PIPELINE_ID": "",
+                "WISPR_API_KEY": "",
+                "GEMINI_API_KEY": "",
+                "TRUSTED_PROXIES": "",
+            },
+        )
+        env_patch.start()
+        self.addCleanup(env_patch.stop)
         self._tmp = tempfile.TemporaryDirectory(prefix="gramsetu-py-")
         self.addCleanup(self._tmp.cleanup)
         self.dir = Path(self._tmp.name)
@@ -96,10 +109,12 @@ class GramSetuPythonTests(unittest.TestCase):
         legacy_dir.mkdir()
         legacy_phone = "+919000000002"
         (legacy_dir / "state.json").write_text(
-            json.dumps({"posts": [], "cases": [{"id": "legacy", "source": "call", "status": "callback", "consent": True, "phone": legacy_phone, "village": "Khed", "symptoms": []}]}),
+            json.dumps({"profiles": {"farmer-a": {"language": "mr"}}, "profile": {"name": "Legacy"}, "posts": [], "cases": [{"id": "legacy", "source": "call", "status": "callback", "consent": True, "phone": legacy_phone, "village": "Khed", "symptoms": []}]}),
             encoding="utf-8",
         )
         self.assertEqual(open_store(legacy_dir).snapshot()["cases"][0]["phone"], legacy_phone)
+        self.assertEqual(open_store(legacy_dir).get_profile("farmer-a"), {"language": "mr"})
+        self.assertEqual(open_store(legacy_dir).get_profile(), {"name": "Legacy"})
         self.assertNotIn(legacy_phone, (legacy_dir / "state.json").read_text("utf-8"))
         self.assertEqual(open_store(legacy_dir).snapshot()["cases"][0]["phone"], legacy_phone)
 
